@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SmallDivisorRealExponents.thm_closed_form",
+    "SmallDivisorRealExponents.thm_exceptional_set_theta_one",
+    "SmallDivisorRealExponents.thm_pod_formula_exact_and_finite",
+    "SmallDivisorRealExponents.thm_pod_formula_n3_n4",
+    "SmallDivisorRealExponents.thm_pod_formula_n5_n6",
+    "SmallDivisorRealExponents.thm_strict_closed_form",
+    "SmallDivisorRealExponents.thm_strict_int_cutoff",
+    "SmallDivisorRealExponents.thm_losing_positions",
+    "SmallDivisorRealExponents.thm_saliquot_zone"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

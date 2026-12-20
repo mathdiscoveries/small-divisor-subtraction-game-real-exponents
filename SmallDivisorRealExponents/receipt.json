@@ -1,0 +1,1402 @@
+{
+  "status": "PASS",
+  "verify_file": "SmallDivisorRealExponents/Verify.lean",
+  "print_axioms_statements": 86,
+  "kernel_bound": true,
+  "spec_footguns": [
+    {
+      "file": "Challenge.lean",
+      "line": 27,
+      "kind": "nat_truncating_sub",
+      "declaration": "SmallDivisorRealExponents.ceilA",
+      "snippet": "noncomputable def ceilA (r θ : ℝ) (i : ℕ) : ℕ := Nat.ceil ((2 : ℝ) ^ ((r - 1) * (i : ℝ)) * θ)",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 28,
+      "kind": "nat_truncating_sub",
+      "declaration": "SmallDivisorRealExponents.ceilB",
+      "snippet": "noncomputable def ceilB (r θ : ℝ) (i : ℕ) : ℕ := Nat.ceil ((2 : ℝ) ^ ((r - 1) * (i : ℝ) + r) * θ)",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 37,
+      "kind": "nat_truncating_sub",
+      "declaration": "SmallDivisorRealExponents.closedFormStrict",
+      "snippet": "if n ≤ 1 then 0 else closedFormCore (fun i => Nat.floor ((2 : ℝ) ^ ((r - 1) * (i : ℝ))) + 1)",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 22,
+      "kind": "nat_truncating_sub",
+      "declaration": "SmallDivisorRealExponents.grundyAux",
+      "snippet": "| 0, _ => 0 | f + 1, n => mex ((moves n).image (fun d => grundyAux moves f (n - d)))",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 40,
+      "kind": "division_operator",
+      "declaration": "SmallDivisorRealExponents.inExcSet",
+      "snippet": "def inExcSet (r : ℝ) (n : ℕ) : Prop := (3 : ℝ) ^ r ≤ 6 ∧ ∃ t : ℕ, t < Nat.floor (1 / (r - 1)) ∧ (n = 6 * 2 ^ t ∨ n = 8 * 2 ^ t ∨ n = 10 * 2 ",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 40,
+      "kind": "nat_truncating_sub",
+      "declaration": "SmallDivisorRealExponents.inExcSet",
+      "snippet": "def inExcSet (r : ℝ) (n : ℕ) : Prop := (3 : ℝ) ^ r ≤ 6 ∧ ∃ t : ℕ, t < Nat.floor (1 / (r - 1)) ∧ (n = 6 * 2 ^ t ∨ n = 8 * 2 ^ t ∨ n = 10 * 2 ",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge",
+      "line": null,
+      "kind": "junk_value_api",
+      "declaration": "SmallDivisorRealExponents.levelLe",
+      "details": [
+        "Finset.sup"
+      ],
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge",
+      "line": null,
+      "kind": "junk_value_api",
+      "declaration": "SmallDivisorRealExponents.levelLt",
+      "details": [
+        "Finset.sup"
+      ],
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge",
+      "line": null,
+      "kind": "modulo_operator",
+      "declaration": "SmallDivisorRealExponents.podFormula",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 46,
+      "kind": "division_operator",
+      "declaration": "SmallDivisorRealExponents.thm_exceptional_set_theta_one",
+      "snippet": "(∀ t : ℕ, t < Nat.floor (1 / (r - 1)) →",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 46,
+      "kind": "nat_truncating_sub",
+      "declaration": "SmallDivisorRealExponents.thm_exceptional_set_theta_one",
+      "snippet": "(∀ t : ℕ, t < Nat.floor (1 / (r - 1)) →",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 78,
+      "kind": "nat_truncating_sub",
+      "declaration": "SmallDivisorRealExponents.thm_losing_positions",
+      "snippet": "(Odd (Nat.ceil θ) ∧ let n2 := 2 * Nat.ceil ((2 : ℝ) ^ (r - 1) * θ)",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 65,
+      "kind": "division_operator",
+      "declaration": "SmallDivisorRealExponents.thm_pod_formula_n5_n6",
+      "snippet": "({ n : ℕ | grundy (3 / 2) 1 n ≠ podFormula (3 / 2) n }.Infinite ∧",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 81,
+      "kind": "nat_truncating_sub",
+      "declaration": "SmallDivisorRealExponents.thm_saliquot_zone",
+      "snippet": "(n : ℕ) (hn1 : 1 ≤ n) (hn : θ * (n : ℝ) ^ (r - 1) ≤ 1) : grundy r θ n = padicValNat 2 n + 1",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    }
+  ],
+  "fidelity": {
+    "ok": true,
+    "file": "fidelity.json",
+    "schema_version": 2,
+    "strict": true,
+    "kernel_bound": true,
+    "total_claims": 9,
+    "exact_lean_claims": 9,
+    "lean_coverage_pct": 100.0,
+    "counts_by_fidelity": {
+      "exact": 9,
+      "weaker": 0,
+      "different": 0,
+      "unformalized": 0
+    },
+    "errors": []
+  },
+  "target": "SmallDivisorRealExponents",
+  "spec_file": "Challenge.lean",
+  "sanity_file": "SmallDivisorRealExponents/Sanity.lean",
+  "source_files": 9,
+  "sources_sha256": "11e1976773153d080eaabf06cc9cc0cb5b06f0b3610b8ba9895196047ef3fd1e",
+  "per_file_sha256": {
+    "SmallDivisorRealExponents.lean": "6e2f6fdb4b98fb1a8d2680fb30fcd26c57782e77f8905fc687aa3243a24a12b6",
+    "SmallDivisorRealExponents/Defs.lean": "4e2beaad4362b62033612d0e1b649557908850ea90a094b9d47f701d0c9c72e8",
+    "SmallDivisorRealExponents/Dichotomy.lean": "27b51cc3253756df4cebd70c76fc14fe3bfe033a6bfa2eae6df01c363b4fc001",
+    "SmallDivisorRealExponents/Exceptional.lean": "7af7469c42b1bf4353f17fe83e44fcb2f6255c938da01d63414a038590b4bc97",
+    "SmallDivisorRealExponents/Halving.lean": "d366672ce9ea1b8cf3ba71f7b368c095455d3d12db0f297a4d2af54a91c40378",
+    "SmallDivisorRealExponents/MexGrundy.lean": "7e01308e44fc3c00d181ac04e5958c4e54de5c3f053c2041b6b891ee2f930b7c",
+    "SmallDivisorRealExponents/Sanity.lean": "3e54a0dcadc5052c3197c46cc611d8f4f45fe5b6e0e2adf05e8e6542a70a7271",
+    "SmallDivisorRealExponents/StrictAndSaliquot.lean": "4d369fe7873fd3bc64125f6db2b6d328056347c25bb4777ee5b93bd7f69d0bc5",
+    "SmallDivisorRealExponents/Verify.lean": "98f72b8a0f36422abd06024100d66c0e9e676a388b31f516c6151b05ffbd0ffb"
+  },
+  "inputs_sha256": {
+    "SmallDivisorRealExponents/Verify.lean": "98f72b8a0f36422abd06024100d66c0e9e676a388b31f516c6151b05ffbd0ffb",
+    "SmallDivisorRealExponents.lean": "6e2f6fdb4b98fb1a8d2680fb30fcd26c57782e77f8905fc687aa3243a24a12b6",
+    "SmallDivisorRealExponents/Defs.lean": "4e2beaad4362b62033612d0e1b649557908850ea90a094b9d47f701d0c9c72e8",
+    "SmallDivisorRealExponents/Dichotomy.lean": "27b51cc3253756df4cebd70c76fc14fe3bfe033a6bfa2eae6df01c363b4fc001",
+    "SmallDivisorRealExponents/Exceptional.lean": "7af7469c42b1bf4353f17fe83e44fcb2f6255c938da01d63414a038590b4bc97",
+    "SmallDivisorRealExponents/Halving.lean": "d366672ce9ea1b8cf3ba71f7b368c095455d3d12db0f297a4d2af54a91c40378",
+    "SmallDivisorRealExponents/MexGrundy.lean": "7e01308e44fc3c00d181ac04e5958c4e54de5c3f053c2041b6b891ee2f930b7c",
+    "SmallDivisorRealExponents/StrictAndSaliquot.lean": "4d369fe7873fd3bc64125f6db2b6d328056347c25bb4777ee5b93bd7f69d0bc5",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "fec571ab9603b4eb30d5eee2239e50dd41eda554872bb2dba278af5c4c0635dc"
+  },
+  "per_file_code_signatures": {
+    "SmallDivisorRealExponents.lean": {
+      "code_sha256": "21821c0308de636e710b33ceec987b765b4feeb9a3d37595b7f50b4533433baf",
+      "code_lines": 7,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SmallDivisorRealExponents/Defs.lean": {
+      "code_sha256": "dc23a67b6811071cbeb2884150863997628d9c7e29ec7c21bd4c0cd7b998bf90",
+      "code_lines": 34,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SmallDivisorRealExponents/Dichotomy.lean": {
+      "code_sha256": "c36b534493f7b33a94f9ebbb2ea7707c512a8ae720cbb6dd466601e1943e6e66",
+      "code_lines": 519,
+      "doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          185,
+          false,
+          "mod_doc"
+        ],
+        [
+          259,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SmallDivisorRealExponents/Exceptional.lean": {
+      "code_sha256": "e6657478f1326aaf2d837e5f1c581c60f4d2172d2a5227c4d6745dc373299620",
+      "code_lines": 920,
+      "doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          189,
+          false,
+          "mod_doc"
+        ],
+        [
+          790,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SmallDivisorRealExponents/Halving.lean": {
+      "code_sha256": "6039b563fcde2cb4320b381d17d68aab9ed930debcdb3edc3dde459f68d0c639",
+      "code_lines": 1069,
+      "doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          81,
+          false,
+          "mod_doc"
+        ],
+        [
+          133,
+          false,
+          "mod_doc"
+        ],
+        [
+          268,
+          false,
+          "mod_doc"
+        ],
+        [
+          449,
+          false,
+          "mod_doc"
+        ],
+        [
+          835,
+          false,
+          "mod_doc"
+        ],
+        [
+          1030,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SmallDivisorRealExponents/MexGrundy.lean": {
+      "code_sha256": "1925924a370a7bb73a24dcd851caddfdfa8aa43012d6eec7aeca1546a7ea21d7",
+      "code_lines": 271,
+      "doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          91,
+          false,
+          "mod_doc"
+        ],
+        [
+          150,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SmallDivisorRealExponents/Sanity.lean": {
+      "code_sha256": "f8e6d904859c4bd6e537a7ae8826c522e826019d3da96851fcca1811c532706b",
+      "code_lines": 167,
+      "doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          38,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SmallDivisorRealExponents/StrictAndSaliquot.lean": {
+      "code_sha256": "6dea0907b4d42085752bc1b893e7bfde88f9473d204fbe23d8590a7265e0cb59",
+      "code_lines": 465,
+      "doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          48,
+          false,
+          "mod_doc"
+        ],
+        [
+          210,
+          false,
+          "mod_doc"
+        ],
+        [
+          338,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SmallDivisorRealExponents/Verify.lean": {
+      "code_sha256": "3fbe4316f04ad4474925e8c508fd9c0b392c7d83f7884933ed60a64d3ec852e9",
+      "code_lines": 88,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "fec571ab9603b4eb30d5eee2239e50dd41eda554872bb2dba278af5c4c0635dc",
+    "lakefile.toml": "364bdb7608b4b271030dfe1a011aa75f03de77f69ccd2086d8c6bc9577872971"
+  },
+  "allow_native_decide": false,
+  "audit": {
+    "ok": true
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "spec_file": "Challenge.lean",
+    "theorems": [
+      "SmallDivisorRealExponents.Sanity.pos_ceilA",
+      "SmallDivisorRealExponents.Sanity.neg_ceilA",
+      "SmallDivisorRealExponents.Sanity.neg_grundyStrict_two",
+      "SmallDivisorRealExponents.Sanity.witness_thm_exceptional_set_theta_one",
+      "SmallDivisorRealExponents.Sanity.witness_thm_pod_formula_n3_n4",
+      "SmallDivisorRealExponents.Sanity.witness_thm_losing_positions",
+      "SmallDivisorRealExponents.Sanity.neg_closedForm_one",
+      "SmallDivisorRealExponents.Sanity.neg_closedFormStrict_two",
+      "SmallDivisorRealExponents.Sanity.witness_thm_pod_formula_exact_and_finite",
+      "SmallDivisorRealExponents.Sanity.pos_ceilB",
+      "SmallDivisorRealExponents.Sanity.pos_legalDivs_four",
+      "SmallDivisorRealExponents.Sanity.witness_thm_strict_closed_form",
+      "SmallDivisorRealExponents.Sanity.neg_legalDivsStrict_four",
+      "SmallDivisorRealExponents.Sanity.neg_mex",
+      "SmallDivisorRealExponents.Sanity.pos_closedFormCore",
+      "SmallDivisorRealExponents.Sanity.pos_grundyAux_zero",
+      "SmallDivisorRealExponents.Sanity.neg_grundyAux_one",
+      "SmallDivisorRealExponents.Sanity.witness_thm_strict_int_cutoff",
+      "SmallDivisorRealExponents.Sanity.neg_mexAux",
+      "SmallDivisorRealExponents.Sanity.witness_thm_saliquot_zone",
+      "SmallDivisorRealExponents.Sanity.neg_inExcSet_two",
+      "SmallDivisorRealExponents.Sanity.pos_grundy_zero",
+      "SmallDivisorRealExponents.Sanity.pos_closedForm_zero",
+      "SmallDivisorRealExponents.Sanity.pos_levelLt_four",
+      "SmallDivisorRealExponents.Sanity.neg_grundy_one",
+      "SmallDivisorRealExponents.Sanity.neg_ceilB",
+      "SmallDivisorRealExponents.Sanity.pos_mexAux",
+      "SmallDivisorRealExponents.Sanity.neg_levelLe_four",
+      "SmallDivisorRealExponents.Sanity.neg_legalDivs_four",
+      "SmallDivisorRealExponents.Sanity.pos_grundyStrict_one",
+      "SmallDivisorRealExponents.Sanity.pos_closedFormStrict_one",
+      "SmallDivisorRealExponents.Sanity.pos_mex",
+      "SmallDivisorRealExponents.Sanity.pos_inExcSet_six",
+      "SmallDivisorRealExponents.Sanity.neg_podFormula_three",
+      "SmallDivisorRealExponents.Sanity.witness_thm_closed_form",
+      "SmallDivisorRealExponents.Sanity.pos_podFormula_three",
+      "SmallDivisorRealExponents.Sanity.neg_closedFormCore",
+      "SmallDivisorRealExponents.Sanity.neg_levelLt_four",
+      "SmallDivisorRealExponents.Sanity.witness_thm_pod_formula_n5_n6",
+      "SmallDivisorRealExponents.Sanity.pos_legalDivsStrict_two",
+      "SmallDivisorRealExponents.Sanity.pos_levelLe_four"
+    ],
+    "nonvacuous_witnesses": 9,
+    "positive_tests": 16,
+    "negative_tests": 16,
+    "errors": []
+  },
+  "declarations_verified": 86,
+  "axioms_stdout_sha256": "1e54972cdc93cc794d21991096b2ac30275dd5c930bb1a28040d117f1a3e4d3e",
+  "kernel_audit": {
+    "ok": true,
+    "theorem_types": {
+      "SmallDivisorRealExponents.thm_closed_form": "∀ (r θ : Real),   Real.instLT.lt 1 r →     Real.instLE.le 1 θ →       Or (Real.instLT.lt 1 θ) (Real.instLT.lt 6 (instHPow.hPow 3 r)) →         ∀ (n : Nat), Eq (SmallDivisorRealExponents.grundy r θ n) (SmallDivisorRealExponents.closedForm r θ n)",
+      "SmallDivisorRealExponents.thm_exceptional_set_theta_one": "∀ (r : Real),   Real.instLT.lt 1 r →     Real.instLE.le (instHPow.hPow 3 r) 6 →       And         (∀ (n : Nat),           Not (SmallDivisorRealExponents.inExcSet r n) →             Eq (SmallDivisorRealExponents.grundy r 1 n) (SmallDivisorRealExponents.closedForm r 1 n))         (∀ (t : Nat),           instLTNat.lt t (Nat.floor (instHDiv.hDiv 1 (instHSub.hSub r 1))) →             And               (Eq (SmallDivisorRealExponents.grundy r 1 (instHMul.hMul 6 (instHPow.hPow 2 t)))                 (instHAdd.hAdd (instHAdd.hAdd t 2)                   (ite                     (Real.instLE.le (instHPow.hPow (instHMul.hMul 3 (instHPow.hPow 2 t)).cast r)                       (instHMul.hMul 6 (instHPow.hPow 2 t)).cast)                     1 0)))               (And (Eq (SmallDivisorRealExponents.grundy r 1 (instHMul.hMul 8 (instHPow.hPow 2 t))) (instHAdd.hAdd t 1))                 (And                   (Eq (SmallDivisorRealExponents.grundy r 1 (instHMul.hMul 10 (instHPow.hPow 2 t))) (instHAdd.hAdd t 2))                   (And                     (Ne (SmallDivisorRealExponents.grundy r 1 (instHMul.hMul 6 (instHPow.hPow 2 t)))                       (SmallDivisorRealExponents.closedForm r 1 (instHMul.hMul 6 (instHPow.hPow 2 t))))                     (And                       (Ne (SmallDivisorRealExponents.grundy r 1 (instHMul.hMul 8 (instHPow.hPow 2 t)))                         (SmallDivisorRealExponents.closedForm r 1 (instHMul.hMul 8 (instHPow.hPow 2 t))))                       (Ne (SmallDivisorRealExponents.grundy r 1 (instHMul.hMul 10 (instHPow.hPow 2 t)))                         (SmallDivisorRealExponents.closedForm r 1 (instHMul.hMul 10 (instHPow.hPow 2 t)))))))))",
+      "SmallDivisorRealExponents.thm_pod_formula_exact_and_finite": "∀ (r : Real),   Real.instLT.lt 1 r →     And       (∀ (n : Nat),         instLENat.le 1 n →           Not (SmallDivisorRealExponents.inExcSet r n) →             Iff (Ne (SmallDivisorRealExponents.grundy r 1 n) (SmallDivisorRealExponents.podFormula r n))               (Or                 (And (instLENat.le 1 (SmallDivisorRealExponents.levelLe r 1 n))                   (And (instLENat.le (SmallDivisorRealExponents.levelLe r 1 n) (padicValNat 2 n))                     (Odd (SmallDivisorRealExponents.ceilA r 1 (SmallDivisorRealExponents.levelLe r 1 n)))))                 (And (instLTNat.lt (padicValNat 2 n) (SmallDivisorRealExponents.levelLe r 1 n))                   (And (Odd (SmallDivisorRealExponents.ceilA r 1 (padicValNat 2 n)))                     (And (Odd (SmallDivisorRealExponents.ceilB r 1 (padicValNat 2 n)))                       (Eq n                         (instHMul.hMul (instHPow.hPow 2 (padicValNat 2 n))                           (SmallDivisorRealExponents.ceilB r 1 (padicValNat 2 n)))))))))       (Iff         (Set.ofPred fun n =>             Ne (SmallDivisorRealExponents.grundy r 1 n) (SmallDivisorRealExponents.podFormula r n)).Finite         (Set.ofPred fun i => Odd (SmallDivisorRealExponents.ceilA r 1 i)).Finite)",
+      "SmallDivisorRealExponents.thm_pod_formula_n3_n4": "∀ (r : Real),   Real.instLT.lt 1 r →     And       (∀ (b : Nat),         instLENat.le 1 b →           Eq (instHPow.hPow 2 r) (instHMul.hMul 4 b).cast →             ∀ (n : Nat),               instLENat.le 1 n → Eq (SmallDivisorRealExponents.grundy r 1 n) (SmallDivisorRealExponents.podFormula r n))       (∀ (a : Nat),         instLENat.le 3 a →           Odd a →             Eq (instHPow.hPow 2 r) (instHMul.hMul 2 a).cast →               ∀ (n : Nat),                 instLENat.le 1 n →                   Eq (SmallDivisorRealExponents.grundy r 1 n)                     (ite (instLTNat.lt (padicValNat 2 n) (SmallDivisorRealExponents.levelLe r 1 n)) (padicValNat 2 n)                       (ite (Eq (padicValNat 2 n) (SmallDivisorRealExponents.levelLe r 1 n))                         (instHAdd.hAdd (SmallDivisorRealExponents.levelLe r 1 n) 1)                         (SmallDivisorRealExponents.levelLe r 1 n))))",
+      "SmallDivisorRealExponents.thm_pod_formula_n5_n6": "∀ (x y : Real),   Real.instLT.lt 1 x →     Real.instLT.lt x y →       And         (Exists fun r =>           And (Real.instLT.lt x r)             (And (Real.instLT.lt r y)               (Set.ofPred fun n =>                   Ne (SmallDivisorRealExponents.grundy r 1 n) (SmallDivisorRealExponents.podFormula r n)).Infinite))         (And           (Set.ofPred fun n =>               Ne (SmallDivisorRealExponents.grundy (3 / 2) 1 n)                 (SmallDivisorRealExponents.podFormula (3 / 2) n)).Infinite           (Set.ofPred fun n =>               And (Real.instLE.le (instHPow.hPow 2 (3 / 2)) n.cast)                 (And (instLENat.le (SmallDivisorRealExponents.levelLe (3 / 2) 1 n) (padicValNat 2 n))                   (Eq (SmallDivisorRealExponents.grundy (3 / 2) 1 n)                     (SmallDivisorRealExponents.podFormula (3 / 2) n)))).Infinite)",
+      "SmallDivisorRealExponents.thm_strict_closed_form": "∀ (r : Real),   Real.instLT.lt 1 r →     ∀ (n : Nat),       And (Eq (SmallDivisorRealExponents.grundyStrict r n) (SmallDivisorRealExponents.closedFormStrict r n))         (Iff (Eq (SmallDivisorRealExponents.grundyStrict r n) 0) (Or (Eq n 0) (Odd n)))",
+      "SmallDivisorRealExponents.thm_strict_int_cutoff": "∀ (r : Nat),   instLENat.le 2 r →     ∀ (n : Nat),       instLENat.le 2 n →         And           (have v := padicValNat 2 n;           have L := SmallDivisorRealExponents.levelLt r.cast n;           Eq (SmallDivisorRealExponents.grundyStrict r.cast n)             (ite (instLTNat.lt v L)               (instHAdd.hAdd v                 (ite                   (And (instLENat.le 1 v)                     (Eq n (instHAdd.hAdd (instHPow.hPow 2 (instHMul.hMul r (instHAdd.hAdd v 1))) (instHPow.hPow 2 v))))                   1 0))               (ite (Eq v L) (instHAdd.hAdd L (ite (instLENat.le 1 L) 1 0)) (instHAdd.hAdd L (ite (Eq L 0) 1 0)))))           (And (instLTNat.lt (instHPow.hPow 2 r) n) (Not (Exists fun k => Eq n (instHPow.hPow (instHPow.hPow 2 r) k))) →             Iff (Ne (SmallDivisorRealExponents.grundyStrict r.cast n) (SmallDivisorRealExponents.grundy r.cast 1 n))               (Or (instLENat.le (SmallDivisorRealExponents.levelLe r.cast 1 n) (padicValNat 2 n))                 (And (instLENat.le 1 (padicValNat 2 n))                   (Eq n                     (instHAdd.hAdd (instHPow.hPow 2 (instHMul.hMul r (instHAdd.hAdd (padicValNat 2 n) 1)))                       (instHPow.hPow 2 (padicValNat 2 n)))))))",
+      "SmallDivisorRealExponents.thm_losing_positions": "∀ (r θ : Real),   Real.instLT.lt 1 r →     Real.instLE.le 1 θ →       ∀ (n : Nat),         Iff (Eq (SmallDivisorRealExponents.grundy r θ n) 0)           (Or (Real.instLT.lt n.cast θ)             (Or (And (Even (Nat.ceil θ)) (Odd n))               (And (Odd (Nat.ceil θ))                 (have n2 := instHMul.hMul 2 (Nat.ceil (instHMul.hMul (instHPow.hPow 2 (instHSub.hSub r 1)) θ));                 Or (And (Even n) (instLTNat.lt n n2)) (And (Odd n) (instLTNat.lt n2 n))))))",
+      "SmallDivisorRealExponents.thm_saliquot_zone": "∀ (r θ : Real),   Real.instLT.lt 1 r →     Real.instLT.lt 0 θ →       Real.instLT.lt θ 1 →         ∀ (n : Nat),           instLENat.le 1 n →             Real.instLE.le (instHMul.hMul θ (instHPow.hPow n.cast (instHSub.hSub r 1))) 1 →               Eq (SmallDivisorRealExponents.grundy r θ n) (instHAdd.hAdd (padicValNat 2 n) 1)",
+      "SmallDivisorRealExponents.mexAux_ge": "∀ (S : Finset Nat) (k f : Nat), instLENat.le k (SmallDivisorRealExponents.mexAux S k f)",
+      "SmallDivisorRealExponents.lt_mexAux_mem": "∀ (S : Finset Nat) (k f m : Nat),   instLENat.le k m → instLTNat.lt m (SmallDivisorRealExponents.mexAux S k f) → SetLike.instMembership.mem S m",
+      "SmallDivisorRealExponents.mexAux_notMem": "∀ (S : Finset Nat) (k f : Nat),   instLENat.le (Finset.filter (fun x => instLENat.le k x) S).card f →     Not (SetLike.instMembership.mem S (SmallDivisorRealExponents.mexAux S k f))",
+      "SmallDivisorRealExponents.mex_notMem": "∀ (S : Finset Nat), Not (SetLike.instMembership.mem S (SmallDivisorRealExponents.mex S))",
+      "SmallDivisorRealExponents.lt_mex_mem": "∀ (S : Finset Nat) {m : Nat}, instLTNat.lt m (SmallDivisorRealExponents.mex S) → SetLike.instMembership.mem S m",
+      "SmallDivisorRealExponents.mex_eq_iff": "∀ (S : Finset Nat) (m : Nat),   Iff (Eq (SmallDivisorRealExponents.mex S) m)     (And (Not (SetLike.instMembership.mem S m)) (∀ (k : Nat), instLTNat.lt k m → SetLike.instMembership.mem S k))",
+      "SmallDivisorRealExponents.mex_empty": "Eq (SmallDivisorRealExponents.mex Finset.instEmptyCollection.emptyCollection) 0",
+      "SmallDivisorRealExponents.mex_eq_zero_iff": "∀ (S : Finset Nat), Iff (Eq (SmallDivisorRealExponents.mex S) 0) (Not (SetLike.instMembership.mem S 0))",
+      "SmallDivisorRealExponents.mex_pos_iff": "∀ (S : Finset Nat), Iff (instLENat.le 1 (SmallDivisorRealExponents.mex S)) (SetLike.instMembership.mem S 0)",
+      "SmallDivisorRealExponents.mex_ge_of_forall": "∀ (S : Finset Nat) (m : Nat),   (∀ (k : Nat), instLTNat.lt k m → SetLike.instMembership.mem S k) → instLENat.le m (SmallDivisorRealExponents.mex S)",
+      "SmallDivisorRealExponents.mex_le_of_notMem": "∀ (S : Finset Nat) {m : Nat}, Not (SetLike.instMembership.mem S m) → instLENat.le (SmallDivisorRealExponents.mex S) m",
+      "SmallDivisorRealExponents.mex_insert_zero_image_succ": "∀ (T : Finset Nat),   Eq (SmallDivisorRealExponents.mex (Finset.instInsert.insert 0 (Finset.image (fun x => instHAdd.hAdd x 1) T)))     (instHAdd.hAdd (SmallDivisorRealExponents.mex T) 1)",
+      "SmallDivisorRealExponents.grundyAux_eq_of_ge": "∀ (moves : Nat → Finset Nat),   Eq (moves 0) Finset.instEmptyCollection.emptyCollection →     (∀ (n d : Nat), SetLike.instMembership.mem (moves n) d → And (instLENat.le 1 d) (instLENat.le d n)) →       ∀ (n f₁ f₂ : Nat),         instLENat.le n f₁ →           instLENat.le n f₂ →             Eq (SmallDivisorRealExponents.grundyAux moves f₁ n) (SmallDivisorRealExponents.grundyAux moves f₂ n)",
+      "SmallDivisorRealExponents.legalDivs_zero": "∀ (r θ : Real), Eq (SmallDivisorRealExponents.legalDivs r θ 0) Finset.instEmptyCollection.emptyCollection",
+      "SmallDivisorRealExponents.legalDivs_bounds": "∀ (r θ : Real) (n d : Nat),   SetLike.instMembership.mem (SmallDivisorRealExponents.legalDivs r θ n) d → And (instLENat.le 1 d) (instLENat.le d n)",
+      "SmallDivisorRealExponents.legalDivsStrict_zero": "∀ (r : Real), Eq (SmallDivisorRealExponents.legalDivsStrict r 0) Finset.instEmptyCollection.emptyCollection",
+      "SmallDivisorRealExponents.legalDivsStrict_bounds": "∀ (r : Real) (n d : Nat),   SetLike.instMembership.mem (SmallDivisorRealExponents.legalDivsStrict r n) d →     And (instLENat.le 1 d) (instLENat.le d n)",
+      "SmallDivisorRealExponents.grundy_zero": "∀ (r θ : Real), Eq (SmallDivisorRealExponents.grundy r θ 0) 0",
+      "SmallDivisorRealExponents.grundy_eq_mex": "∀ (r θ : Real) (n : Nat),   Eq (SmallDivisorRealExponents.grundy r θ n)     (SmallDivisorRealExponents.mex       (Finset.image (fun d => SmallDivisorRealExponents.grundy r θ (instHSub.hSub n d))         (SmallDivisorRealExponents.legalDivs r θ n)))",
+      "SmallDivisorRealExponents.grundyStrict_zero": "∀ (r : Real), Eq (SmallDivisorRealExponents.grundyStrict r 0) 0",
+      "SmallDivisorRealExponents.grundyStrict_eq_mex": "∀ (r : Real) (n : Nat),   Eq (SmallDivisorRealExponents.grundyStrict r n)     (SmallDivisorRealExponents.mex       (Finset.image (fun d => SmallDivisorRealExponents.grundyStrict r (instHSub.hSub n d))         (SmallDivisorRealExponents.legalDivsStrict r n)))",
+      "SmallDivisorRealExponents.mem_legalDivs": "∀ {r θ : Real} {n d : Nat},   Iff (SetLike.instMembership.mem (SmallDivisorRealExponents.legalDivs r θ n) d)     (And (instLENat.le 1 d)       (And (instLENat.le d n)         (And (Nat.instDvd.dvd d n) (Real.instLE.le (instHMul.hMul θ (instHPow.hPow d.cast r)) n.cast))))",
+      "SmallDivisorRealExponents.mem_legalDivsStrict": "∀ {r : Real} {n d : Nat},   Iff (SetLike.instMembership.mem (SmallDivisorRealExponents.legalDivsStrict r n) d)     (And (instLENat.le 1 d)       (And (instLENat.le d n) (And (Nat.instDvd.dvd d n) (Real.instLT.lt (instHPow.hPow d.cast r) n.cast))))",
+      "SmallDivisorRealExponents.two_rpow_pos": "∀ (x : Real), Real.instLT.lt 0 (instHPow.hPow 2 x)",
+      "SmallDivisorRealExponents.nat_lt_two_rpow_mul": "∀ {r : Real}, Real.instLT.lt 1 r → ∀ (k : Nat), Real.instLT.lt k.cast (instHPow.hPow 2 (instHMul.hMul r k.cast))",
+      "SmallDivisorRealExponents.levelLe_le_of_lt": "∀ {r θ : Real},   Real.instLT.lt 1 r →     Real.instLE.le 1 θ →       ∀ {n k : Nat},         Real.instLE.le (instHMul.hMul (instHPow.hPow 2 (instHMul.hMul r k.cast)) θ) n.cast → instLENat.le k n",
+      "SmallDivisorRealExponents.levelLe_spec": "∀ {r θ : Real},   Real.instLT.lt 1 r →     Real.instLE.le 1 θ →       ∀ {n : Nat},         Real.instLE.le θ n.cast →           And             (Real.instLE.le               (instHMul.hMul (instHPow.hPow 2 (instHMul.hMul r (SmallDivisorRealExponents.levelLe r θ n).cast)) θ)               n.cast)             (∀ (k : Nat),               Real.instLE.le (instHMul.hMul (instHPow.hPow 2 (instHMul.hMul r k.cast)) θ) n.cast →                 instLENat.le k (SmallDivisorRealExponents.levelLe r θ n))",
+      "SmallDivisorRealExponents.levelLe_lt_succ": "∀ {r θ : Real},   Real.instLT.lt 1 r →     Real.instLE.le 1 θ →       ∀ {n : Nat},         Real.instLE.le θ n.cast →           Real.instLT.lt n.cast             (instHMul.hMul               (instHPow.hPow 2 (instHMul.hMul r (instHAdd.hAdd (SmallDivisorRealExponents.levelLe r θ n) 1).cast)) θ)",
+      "SmallDivisorRealExponents.levelLe_eq_iff": "∀ {r θ : Real},   Real.instLT.lt 1 r →     Real.instLE.le 1 θ →       ∀ {n L : Nat},         Real.instLE.le θ n.cast →           Iff (Eq (SmallDivisorRealExponents.levelLe r θ n) L)             (And (Real.instLE.le (instHMul.hMul (instHPow.hPow 2 (instHMul.hMul r L.cast)) θ) n.cast)               (Real.instLT.lt n.cast (instHMul.hMul (instHPow.hPow 2 (instHMul.hMul r (instHAdd.hAdd L 1).cast)) θ)))",
+      "SmallDivisorRealExponents.levelLe_two_mul": "∀ {r θ : Real},   Real.instLT.lt 1 r →     Real.instLE.le 1 θ →       ∀ {m : Nat},         Real.instLE.le (instHMul.hMul (instHPow.hPow 2 (instHSub.hSub r 1)) θ) m.cast →           Eq (SmallDivisorRealExponents.levelLe r θ (instHMul.hMul 2 m))             (instHAdd.hAdd               (SmallDivisorRealExponents.levelLe r (instHMul.hMul (instHPow.hPow 2 (instHSub.hSub r 1)) θ) m) 1)",
+      "SmallDivisorRealExponents.levelLt_spec": "∀ {r : Real},   Real.instLT.lt 1 r →     ∀ {n : Nat},       instLENat.le 2 n →         And (Real.instLT.lt (instHPow.hPow 2 (instHMul.hMul r (SmallDivisorRealExponents.levelLt r n).cast)) n.cast)           (∀ (k : Nat),             Real.instLT.lt (instHPow.hPow 2 (instHMul.hMul r k.cast)) n.cast →               instLENat.le k (SmallDivisorRealExponents.levelLt r n))",
+      "SmallDivisorRealExponents.levelLt_eq_iff": "∀ {r : Real},   Real.instLT.lt 1 r →     ∀ {n L : Nat},       instLENat.le 2 n →         Iff (Eq (SmallDivisorRealExponents.levelLt r n) L)           (And (Real.instLT.lt (instHPow.hPow 2 (instHMul.hMul r L.cast)) n.cast)             (Real.instLE.le n.cast (instHPow.hPow 2 (instHMul.hMul r (instHAdd.hAdd L 1).cast))))",
+      "SmallDivisorRealExponents.orbit_step": "∀ (r θ : Real) (i : Nat),   Eq     (instHMul.hMul (instHPow.hPow 2 (instHMul.hMul (instHSub.hSub r 1) i.cast))       (instHMul.hMul (instHPow.hPow 2 (instHSub.hSub r 1)) θ))     (instHMul.hMul (instHPow.hPow 2 (instHMul.hMul (instHSub.hSub r 1) (instHAdd.hAdd i 1).cast)) θ)",
+      "SmallDivisorRealExponents.ceilA_succ": "∀ (r θ : Real) (i : Nat),   Eq (SmallDivisorRealExponents.ceilA r (instHMul.hMul (instHPow.hPow 2 (instHSub.hSub r 1)) θ) i)     (SmallDivisorRealExponents.ceilA r θ (instHAdd.hAdd i 1))",
+      "SmallDivisorRealExponents.ceilB_succ": "∀ (r θ : Real) (i : Nat),   Eq (SmallDivisorRealExponents.ceilB r (instHMul.hMul (instHPow.hPow 2 (instHSub.hSub r 1)) θ) i)     (SmallDivisorRealExponents.ceilB r θ (instHAdd.hAdd i 1))",
+      "SmallDivisorRealExponents.ceilA_zero": "∀ (r θ : Real), Eq (SmallDivisorRealExponents.ceilA r θ 0) (Nat.ceil θ)",
+      "SmallDivisorRealExponents.ceilB_zero": "∀ (r θ : Real), Eq (SmallDivisorRealExponents.ceilB r θ 0) (Nat.ceil (instHMul.hMul (instHPow.hPow 2 r) θ))",
+      "SmallDivisorRealExponents.two_mul_rpow_sub_one": "∀ (r : Real), Eq (instHMul.hMul 2 (instHPow.hPow 2 (instHSub.hSub r 1))) (instHPow.hPow 2 r)",
+      "SmallDivisorRealExponents.two_mul_orbit": "∀ (r θ : Real),   Eq (instHMul.hMul 2 (instHMul.hMul (instHPow.hPow 2 (instHSub.hSub r 1)) θ)) (instHMul.hMul (instHPow.hPow 2 r) θ)",
+      "SmallDivisorRealExponents.theta_prime_gt": "∀ {r θ : Real},   Real.instLT.lt 1 r → Real.instLT.lt 0 θ → Real.instLT.lt θ (instHMul.hMul (instHPow.hPow 2 (instHSub.hSub r 1)) θ)",
+      "SmallDivisorRealExponents.mul_two_rpow": "∀ {r θ : Real} (e : Nat),   Eq (instHMul.hMul θ (instHPow.hPow (instHMul.hMul 2 e).cast r))     (instHMul.hMul 2 (instHMul.hMul (instHMul.hMul (instHPow.hPow 2 (instHSub.hSub r 1)) θ) (instHPow.hPow e.cast r)))",
+      "SmallDivisorRealExponents.even_mem_legalDivs_iff": "∀ {r θ : Real} {m e : Nat},   Iff (SetLike.instMembership.mem (SmallDivisorRealExponents.legalDivs r θ (instHMul.hMul 2 m)) (instHMul.hMul 2 e))     (SetLike.instMembership.mem       (SmallDivisorRealExponents.legalDivs r (instHMul.hMul (instHPow.hPow 2 (instHSub.hSub r 1)) θ) m) e)",
+      "SmallDivisorRealExponents.one_mem_legalDivs": "∀ {r θ : Real} {n : Nat},   Real.instLT.lt 0 θ →     Real.instLE.le θ n.cast → SetLike.instMembership.mem (SmallDivisorRealExponents.legalDivs r θ n) 1",
+      "SmallDivisorRealExponents.padicValNat_two_mul": "∀ {m : Nat}, instLENat.le 1 m → Eq (padicValNat 2 (instHMul.hMul 2 m)) (instHAdd.hAdd (padicValNat 2 m) 1)",
+      "SmallDivisorRealExponents.padicValNat_odd": "∀ {n : Nat}, Odd n → Eq (padicValNat 2 n) 0",
+      "SmallDivisorRealExponents.rpow_split": "∀ {x r : Real}, Real.instLT.lt 0 x → Eq (instHPow.hPow x r) (instHMul.hMul x (instHPow.hPow x (instHSub.hSub r 1)))",
+      "SmallDivisorRealExponents.lemma_L1_a": "∀ {r θ : Real},   Real.instLT.lt 1 r →     Real.instLT.lt 0 θ → ∀ {n : Nat}, Real.instLT.lt n.cast θ → Eq (SmallDivisorRealExponents.grundy r θ n) 0",
+      "SmallDivisorRealExponents.lemma_L1_b": "∀ {r θ : Real},   Real.instLT.lt 1 r →     Real.instLT.lt 0 θ →       ∀ {n : Nat},         Real.instLE.le θ n.cast →           Real.instLT.lt n.cast (instHMul.hMul (instHPow.hPow 2 r) θ) →             Eq (SmallDivisorRealExponents.legalDivs r θ n) (Finset.instSingleton.singleton 1)",
+      "SmallDivisorRealExponents.lemma_L1_c": "∀ {r θ : Real},   Real.instLT.lt 1 r →     Real.instLT.lt 0 θ →       ∀ {n : Nat},         instLENat.le (Nat.ceil θ) n →           Real.instLT.lt n.cast (instHMul.hMul (instHPow.hPow 2 r) θ) →             Eq (SmallDivisorRealExponents.grundy r θ n)               (ite (Eq (instHMod.hMod n 2) (instHMod.hMod (Nat.ceil θ) 2)) 1 0)",
+      "SmallDivisorRealExponents.even_move_ge_theta": "∀ {r θ : Real},   Real.instLT.lt 1 r →     Real.instLT.lt 1 θ →       ∀ {m e : Nat},         SetLike.instMembership.mem             (SmallDivisorRealExponents.legalDivs r (instHMul.hMul (instHPow.hPow 2 (instHSub.hSub r 1)) θ) m) e →           Real.instLE.le θ (instHMul.hMul 2 (instHSub.hSub m e)).cast",
+      "SmallDivisorRealExponents.lemma_LE": "∀ {r θ : Real},   Real.instLT.lt 1 r →     Real.instLT.lt 0 θ →       Even (Nat.ceil θ) →         ∀ (n : Nat),           And (Odd n → Eq (SmallDivisorRealExponents.grundy r θ n) 0)             (Even n →               Eq (SmallDivisorRealExponents.grundy r θ n)                 (ite (Real.instLT.lt n.cast θ) 0                   (instHAdd.hAdd 1                     (SmallDivisorRealExponents.grundy r (instHMul.hMul (instHPow.hPow 2 (instHSub.hSub r 1)) θ)                       (instHDiv.hDiv n 2)))))",
+      "SmallDivisorRealExponents.lemma_LO1": "∀ {r θ : Real},   Real.instLT.lt 1 r →     Real.instLE.le 1 θ →       Odd (Nat.ceil θ) →         And           (instLTNat.lt (Nat.ceil θ)             (instHMul.hMul 2 (Nat.ceil (instHMul.hMul (instHPow.hPow 2 (instHSub.hSub r 1)) θ))))           (And (∀ (n : Nat), Real.instLT.lt n.cast θ → Eq (SmallDivisorRealExponents.grundy r θ n) 0)             (And               (∀ (n : Nat),                 instLENat.le (Nat.ceil θ) n →                   instLTNat.lt n (instHMul.hMul 2 (Nat.ceil (instHMul.hMul (instHPow.hPow 2 (instHSub.hSub r 1)) θ))) →                     Eq (SmallDivisorRealExponents.grundy r θ n) (ite (Odd n) 1 0))               (And                 (Eq                   (SmallDivisorRealExponents.grundy r θ                     (instHMul.hMul 2 (Nat.ceil (instHMul.hMul (instHPow.hPow 2 (instHSub.hSub r 1)) θ))))                   2)                 (And                   (∀ (n : Nat),                     instLTNat.lt (instHMul.hMul 2 (Nat.ceil (instHMul.hMul (instHPow.hPow 2 (instHSub.hSub r 1)) θ)))                         n →                       Odd n → Eq (SmallDivisorRealExponents.grundy r θ n) 0)                   (∀ (n : Nat),                     instLENat.le (instHMul.hMul 2 (Nat.ceil (instHMul.hMul (instHPow.hPow 2 (instHSub.hSub r 1)) θ)))                         n →                       Even n → instLENat.le 1 (SmallDivisorRealExponents.grundy r θ n))))))",
+      "SmallDivisorRealExponents.lemma_LO2_sub_ge": "∀ {r θ : Real},   Real.instLT.lt 1 r →     Real.instLE.le 1 θ →       ∀ {m e : Nat},         instLTNat.lt (Nat.ceil (instHMul.hMul (instHPow.hPow 2 (instHSub.hSub r 1)) θ)) m →           SetLike.instMembership.mem               (SmallDivisorRealExponents.legalDivs r (instHMul.hMul (instHPow.hPow 2 (instHSub.hSub r 1)) θ) m) e →             instLENat.le (Nat.ceil (instHMul.hMul (instHPow.hPow 2 (instHSub.hSub r 1)) θ)) (instHSub.hSub m e)",
+      "SmallDivisorRealExponents.lemma_LO2_a": "∀ {r θ : Real},   Real.instLT.lt 1 r →     Real.instLE.le 1 θ →       Odd (Nat.ceil θ) →         And           (∀ (m : Nat),             instLTNat.lt m (Nat.ceil (instHMul.hMul (instHPow.hPow 2 (instHSub.hSub r 1)) θ)) →               Eq (SmallDivisorRealExponents.grundy r θ (instHMul.hMul 2 m)) 0)           (And             (Eq               (SmallDivisorRealExponents.grundy r θ                 (instHMul.hMul 2 (Nat.ceil (instHMul.hMul (instHPow.hPow 2 (instHSub.hSub r 1)) θ))))               (instHAdd.hAdd 1                 (SmallDivisorRealExponents.grundy r (instHMul.hMul (instHPow.hPow 2 (instHSub.hSub r 1)) θ)                   (Nat.ceil (instHMul.hMul (instHPow.hPow 2 (instHSub.hSub r 1)) θ)))))             (∀ (m : Nat),               GT.gt m (Nat.ceil (instHMul.hMul (instHPow.hPow 2 (instHSub.hSub r 1)) θ)) →                 Eq (SmallDivisorRealExponents.grundy r θ (instHMul.hMul 2 m))                   (SmallDivisorRealExponents.mex                     (Finset.instInsert.insert 0                       (Finset.instUnion.union                         (Finset.image                           (fun e => SmallDivisorRealExponents.grundy r θ (instHMul.hMul 2 (instHSub.hSub m e)))                           (SmallDivisorRealExponents.legalDivs r (instHMul.hMul (instHPow.hPow 2 (instHSub.hSub r 1)) θ)                             m))                         (ite                           (Exists fun d =>                             Exists fun k =>                               And (SmallDivisorRealExponents.strayPair r θ d k)                                 (Eq (instHMul.hMul 2 m) (instHMul.hMul d k)))                           (Finset.instSingleton.singleton 1) Finset.instEmptyCollection.emptyCollection))))))",
+      "SmallDivisorRealExponents.lemma_LO2_b": "∀ {r θ : Real},   Real.instLT.lt 1 r →     Real.instLE.le 1 θ →       Odd (Nat.ceil θ) →         SmallDivisorRealExponents.hasNoStray r θ →           ∀ (m : Nat),             instLENat.le (Nat.ceil (instHMul.hMul (instHPow.hPow 2 (instHSub.hSub r 1)) θ)) m →               Eq (SmallDivisorRealExponents.grundy r θ (instHMul.hMul 2 m))                 (instHAdd.hAdd 1                   (SmallDivisorRealExponents.grundy r (instHMul.hMul (instHPow.hPow 2 (instHSub.hSub r 1)) θ) m))",
+      "SmallDivisorRealExponents.strayPair_ineq": "∀ {r θ : Real} {d k : Nat},   Real.instLT.lt 1 r →     Real.instLE.le 1 θ →       SmallDivisorRealExponents.strayPair r θ d k →         Real.instLT.lt (instHMul.hMul θ (instHSub.hSub (instHPow.hPow d.cast r) (instHPow.hPow 2 r)))           (instHAdd.hAdd d.cast 1)",
+      "SmallDivisorRealExponents.rpow_sub_two_gt": "∀ {x r : Real},   Real.instLT.lt 2 x →     Real.instLT.lt 1 r → Real.instLT.lt (instHSub.hSub x 2) (instHSub.hSub (instHPow.hPow x r) (instHPow.hPow 2 r))",
+      "SmallDivisorRealExponents.three_rpow_sub_two_rpow_mono": "∀ {r₁ r₂ : Real},   Real.instLE.le 0 r₁ →     Real.instLE.le r₁ r₂ →       Real.instLE.le (instHSub.hSub (instHPow.hPow 3 r₁) (instHPow.hPow 2 r₁))         (instHSub.hSub (instHPow.hPow 3 r₂) (instHPow.hPow 2 r₂))",
+      "SmallDivisorRealExponents.three_rpow_seven_fifths_gt": "Real.instLT.lt (464 / 100) (instHPow.hPow 3 (7 / 5))",
+      "SmallDivisorRealExponents.two_rpow_seven_fifths_lt": "Real.instLT.lt (instHPow.hPow 2 (7 / 5)) (264 / 100)",
+      "SmallDivisorRealExponents.two_rpow_two_fifths_lt": "Real.instLT.lt (instHPow.hPow 2 (2 / 5)) (4 / 3)",
+      "SmallDivisorRealExponents.lemma_LH": "∀ {r θ : Real}, Real.instLT.lt 1 r → Real.instLT.lt 2 θ → Odd (Nat.ceil θ) → SmallDivisorRealExponents.hasNoStray r θ",
+      "SmallDivisorRealExponents.cor_C1": "∀ {r θ : Real},   Real.instLT.lt 1 r →     Real.instLT.lt 1 θ →       ∀ (i : Nat),         Odd (SmallDivisorRealExponents.ceilA r θ i) →           SmallDivisorRealExponents.hasNoStray r             (instHMul.hMul (instHPow.hPow 2 (instHMul.hMul (instHSub.hSub r 1) i.cast)) θ)",
+      "SmallDivisorRealExponents.cor_C2_stray_iff": "∀ {r : Real},   Real.instLT.lt 1 r →     ∀ (d k : Nat),       Iff (SmallDivisorRealExponents.strayPair r 1 d k)         (And (Real.instLE.le (instHPow.hPow 3 r) 6) (And (Eq d 3) (Eq k 2)))",
+      "SmallDivisorRealExponents.closedForm_S1": "∀ {r θ : Real},   Real.instLT.lt 1 r →     Real.instLE.le 1 θ →       ∀ {m : Nat},         Real.instLE.le (instHMul.hMul (instHPow.hPow 2 (instHSub.hSub r 1)) θ) m.cast →           Eq (SmallDivisorRealExponents.closedForm r θ (instHMul.hMul 2 m))             (instHAdd.hAdd 1               (SmallDivisorRealExponents.closedForm r (instHMul.hMul (instHPow.hPow 2 (instHSub.hSub r 1)) θ) m))",
+      "SmallDivisorRealExponents.closedForm_S2": "∀ {r θ : Real},   Real.instLT.lt 1 r →     Real.instLE.le 1 θ →       ∀ {m : Nat},         Real.instLE.le θ (instHMul.hMul 2 m).cast →           Real.instLT.lt (instHMul.hMul 2 m).cast (instHMul.hMul (instHPow.hPow 2 r) θ) →             Eq (SmallDivisorRealExponents.closedForm r θ (instHMul.hMul 2 m))               (ite (Even (SmallDivisorRealExponents.ceilA r θ 0)) 1 0)",
+      "SmallDivisorRealExponents.closedForm_S3": "∀ {r θ : Real},   Real.instLT.lt 1 r →     Real.instLE.le 1 θ →       ∀ {n : Nat},         Odd n →           Real.instLE.le θ n.cast →             Eq (SmallDivisorRealExponents.closedForm r θ n)               (ite (Real.instLT.lt n.cast (instHMul.hMul (instHPow.hPow 2 r) θ))                 (ite (Odd (SmallDivisorRealExponents.ceilA r θ 0)) 1 0)                 (ite                   (And (Odd (SmallDivisorRealExponents.ceilA r θ 0))                     (And (Odd (SmallDivisorRealExponents.ceilB r θ 0)) (Eq n (SmallDivisorRealExponents.ceilB r θ 0))))                   1 0))",
+      "SmallDivisorRealExponents.thm_closed_form_general": "∀ {r : Real},   Real.instLT.lt 1 r →     ∀ (n : Nat) (θ : Real),       Real.instLE.le 1 θ →         (∀ (i : Nat),             Odd (SmallDivisorRealExponents.ceilA r θ i) →               SmallDivisorRealExponents.hasNoStray r                 (instHMul.hMul (instHPow.hPow 2 (instHMul.hMul (instHSub.hSub r 1) i.cast)) θ)) →           Eq (SmallDivisorRealExponents.grundy r θ n) (SmallDivisorRealExponents.closedForm r θ n)",
+      "SmallDivisorRealExponents.grundy_eq_closedForm_of_not_inExcSet": "∀ {r : Real},   Real.instLT.lt 1 r →     ∀ {n : Nat},       Not (SmallDivisorRealExponents.inExcSet r n) →         Eq (SmallDivisorRealExponents.grundy r 1 n) (SmallDivisorRealExponents.closedForm r 1 n)",
+      "SmallDivisorRealExponents.inExcSet_finite": "∀ (r : Real), (Set.ofPred fun n => SmallDivisorRealExponents.inExcSet r n).Finite",
+      "SmallDivisorRealExponents.pod_N1": "∀ {r : Real},   Real.instLT.lt 1 r →     ∀ {n : Nat},       instLENat.le 1 n →         Not (SmallDivisorRealExponents.inExcSet r n) →           Iff (Ne (SmallDivisorRealExponents.grundy r 1 n) (SmallDivisorRealExponents.podFormula r n))             (Or               (And (instLENat.le 1 (SmallDivisorRealExponents.levelLe r 1 n))                 (And (instLENat.le (SmallDivisorRealExponents.levelLe r 1 n) (padicValNat 2 n))                   (Odd (SmallDivisorRealExponents.ceilA r 1 (SmallDivisorRealExponents.levelLe r 1 n)))))               (And (instLTNat.lt (padicValNat 2 n) (SmallDivisorRealExponents.levelLe r 1 n))                 (And (Odd (SmallDivisorRealExponents.ceilA r 1 (padicValNat 2 n)))                   (And (Odd (SmallDivisorRealExponents.ceilB r 1 (padicValNat 2 n)))                     (Eq n                       (instHMul.hMul (instHPow.hPow 2 (padicValNat 2 n))                         (SmallDivisorRealExponents.ceilB r 1 (padicValNat 2 n))))))))",
+      "SmallDivisorRealExponents.exists_multiple_in_level": "∀ {r : Real},   Real.instLT.lt 1 r →     ∀ {L : Nat},       instLENat.le 1 L →         Exists fun n =>           And (instLENat.le 1 n)             (And (instLENat.le (instHPow.hPow 2 L) n)               (And (instLENat.le L (padicValNat 2 n)) (Eq (SmallDivisorRealExponents.levelLe r 1 n) L)))",
+      "SmallDivisorRealExponents.floor_two_pow_sqrt_two_even_inf": "(Set.ofPred fun j => Even (Nat.floor (instHMul.hMul (instHPow.hPow 2 j).cast (Real.sqrt 2)))).Infinite",
+      "SmallDivisorRealExponents.strict_losing_iff": "∀ {r : Real},   Real.instLT.lt 1 r → ∀ (n : Nat), Iff (Eq (SmallDivisorRealExponents.grundyStrict r n) 0) (Or (Eq n 0) (Odd n))",
+      "SmallDivisorRealExponents.strict_closed_form_eq": "∀ {r : Real},   Real.instLT.lt 1 r →     ∀ (n : Nat), Eq (SmallDivisorRealExponents.grundyStrict r n) (SmallDivisorRealExponents.closedFormStrict r n)",
+      "SmallDivisorRealExponents.padicValNat_sub_of_lt": "∀ {n d : Nat},   instLTNat.lt d n →     instLENat.le 1 d →       instLTNat.lt (padicValNat 2 d) (padicValNat 2 n) → Eq (padicValNat 2 (instHSub.hSub n d)) (padicValNat 2 d)",
+      "SmallDivisorRealExponents.padicValNat_sub_of_eq": "∀ {n d : Nat},   instLTNat.lt d n →     instLENat.le 1 d →       Eq (padicValNat 2 d) (padicValNat 2 n) →         instLENat.le (instHAdd.hAdd (padicValNat 2 n) 1) (padicValNat 2 (instHSub.hSub n d))"
+    },
+    "verify_axiom_queries_count": 86,
+    "trusted_definition_surface": [
+      "SmallDivisorRealExponents.ceilA (SmallDivisorRealExponents.Defs)",
+      "SmallDivisorRealExponents.ceilA._proof_1 (SmallDivisorRealExponents.Defs)",
+      "SmallDivisorRealExponents.ceilB (SmallDivisorRealExponents.Defs)",
+      "SmallDivisorRealExponents.closedForm (SmallDivisorRealExponents.Defs)",
+      "SmallDivisorRealExponents.closedFormCore (SmallDivisorRealExponents.Defs)",
+      "SmallDivisorRealExponents.closedFormStrict (SmallDivisorRealExponents.Defs)",
+      "SmallDivisorRealExponents.grundy (SmallDivisorRealExponents.Defs)",
+      "SmallDivisorRealExponents.grundyAux (SmallDivisorRealExponents.Defs)",
+      "SmallDivisorRealExponents.grundyAux._f (SmallDivisorRealExponents.Defs)",
+      "SmallDivisorRealExponents.grundyAux.match_1 (SmallDivisorRealExponents.Defs)",
+      "SmallDivisorRealExponents.grundyStrict (SmallDivisorRealExponents.Defs)",
+      "SmallDivisorRealExponents.hasNoStray (SmallDivisorRealExponents.Halving)",
+      "SmallDivisorRealExponents.inExcSet (SmallDivisorRealExponents.Defs)",
+      "SmallDivisorRealExponents.inExcSet._proof_1 (SmallDivisorRealExponents.Defs)",
+      "SmallDivisorRealExponents.inExcSet._proof_2 (SmallDivisorRealExponents.Defs)",
+      "SmallDivisorRealExponents.legalDivs (SmallDivisorRealExponents.Defs)",
+      "SmallDivisorRealExponents.legalDivsStrict (SmallDivisorRealExponents.Defs)",
+      "SmallDivisorRealExponents.levelLe (SmallDivisorRealExponents.Defs)",
+      "SmallDivisorRealExponents.levelLt (SmallDivisorRealExponents.Defs)",
+      "SmallDivisorRealExponents.mex (SmallDivisorRealExponents.Defs)",
+      "SmallDivisorRealExponents.mexAux (SmallDivisorRealExponents.Defs)",
+      "SmallDivisorRealExponents.mexAux._f (SmallDivisorRealExponents.Defs)",
+      "SmallDivisorRealExponents.mexAux.match_1 (SmallDivisorRealExponents.Defs)",
+      "SmallDivisorRealExponents.podFormula (SmallDivisorRealExponents.Defs)",
+      "SmallDivisorRealExponents.strayPair (SmallDivisorRealExponents.Halving)",
+      "SmallDivisorRealExponents.strayPair._proof_1 (SmallDivisorRealExponents.Halving)"
+    ],
+    "custom_definition_count": 26,
+    "spec_comparator_checked": 29,
+    "spec_comparator_theorems_checked": 9,
+    "spec_comparator_definitions_checked": 20,
+    "spec_mismatches": []
+  },
+  "kernel_fidelity": {
+    "ok": true,
+    "errors": [],
+    "spec_module": "Challenge",
+    "statements": {
+      "SmallDivisorRealExponents.thm_closed_form": "∀ (r θ : ℝ), 1 < r → 1 ≤ θ → 1 < θ ∨ 6 < 3 ^ r → ∀ (n : ℕ), SmallDivisorRealExponents.grundy r θ n = SmallDivisorRealExponents.closedForm r θ n",
+      "SmallDivisorRealExponents.thm_exceptional_set_theta_one": "∀ (r : ℝ), 1 < r → 3 ^ r ≤ 6 → (∀ (n : ℕ), ¬SmallDivisorRealExponents.inExcSet r n → SmallDivisorRealExponents.grundy r 1 n = SmallDivisorRealExponents.closedForm r 1 n) ∧ ∀ t < ⌊1 / (r - 1)⌋₊, (SmallDivisorRealExponents.grundy r 1 (6 * 2 ^ t) = t + 2 + if ↑(3 * 2 ^ t) ^ r ≤ ↑(6 * 2 ^ t) then 1 else 0) ∧ SmallDivisorRealExponents.grundy r 1 (8 * 2 ^ t) = t + 1 ∧ SmallDivisorRealExponents.grundy r 1 (10 * 2 ^ t) = t + 2 ∧ SmallDivisorRealExponents.grundy r 1 (6 * 2 ^ t) ≠ SmallDivisorRealExponents.closedForm r 1 (6 * 2 ^ t) ∧ SmallDivisorRealExponents.grundy r 1 (8 * 2 ^ t) ≠ SmallDivisorRealExponents.closedForm r 1 (8 * 2 ^ t) ∧ SmallDivisorRealExponents.grundy r 1 (10 * 2 ^ t) ≠ SmallDivisorRealExponents.closedForm r 1 (10 * 2 ^ t)",
+      "SmallDivisorRealExponents.thm_pod_formula_exact_and_finite": "∀ (r : ℝ), 1 < r → (∀ (n : ℕ), 1 ≤ n → ¬SmallDivisorRealExponents.inExcSet r n → (SmallDivisorRealExponents.grundy r 1 n ≠ SmallDivisorRealExponents.podFormula r n ↔ 1 ≤ SmallDivisorRealExponents.levelLe r 1 n ∧ SmallDivisorRealExponents.levelLe r 1 n ≤ padicValNat 2 n ∧ Odd (SmallDivisorRealExponents.ceilA r 1 (SmallDivisorRealExponents.levelLe r 1 n)) ∨ padicValNat 2 n < SmallDivisorRealExponents.levelLe r 1 n ∧ Odd (SmallDivisorRealExponents.ceilA r 1 (padicValNat 2 n)) ∧ Odd (SmallDivisorRealExponents.ceilB r 1 (padicValNat 2 n)) ∧ n = 2 ^ padicValNat 2 n * SmallDivisorRealExponents.ceilB r 1 (padicValNat 2 n))) ∧ ({n : ℕ | SmallDivisorRealExponents.grundy r 1 n ≠ SmallDivisorRealExponents.podFormula r n}.Finite ↔ {i : ℕ | Odd (SmallDivisorRealExponents.ceilA r 1 i)}.Finite)",
+      "SmallDivisorRealExponents.thm_pod_formula_n3_n4": "∀ (r : ℝ), 1 < r → (∀ (b : ℕ), 1 ≤ b → 2 ^ r = ↑(4 * b) → ∀ (n : ℕ), 1 ≤ n → SmallDivisorRealExponents.grundy r 1 n = SmallDivisorRealExponents.podFormula r n) ∧ ∀ (a : ℕ), 3 ≤ a → Odd a → 2 ^ r = ↑(2 * a) → ∀ (n : ℕ), 1 ≤ n → SmallDivisorRealExponents.grundy r 1 n = if padicValNat 2 n < SmallDivisorRealExponents.levelLe r 1 n then padicValNat 2 n else if padicValNat 2 n = SmallDivisorRealExponents.levelLe r 1 n then SmallDivisorRealExponents.levelLe r 1 n + 1 else SmallDivisorRealExponents.levelLe r 1 n",
+      "SmallDivisorRealExponents.thm_pod_formula_n5_n6": "∀ (x y : ℝ), 1 < x → x < y → (∃ (r : ℝ), x < r ∧ r < y ∧ {n : ℕ | SmallDivisorRealExponents.grundy r 1 n ≠ SmallDivisorRealExponents.podFormula r n}.Infinite) ∧ {n : ℕ | SmallDivisorRealExponents.grundy (3 / 2) 1 n ≠ SmallDivisorRealExponents.podFormula (3 / 2) n}.Infinite ∧ {n : ℕ | 2 ^ (3 / 2) ≤ ↑n ∧ SmallDivisorRealExponents.levelLe (3 / 2) 1 n ≤ padicValNat 2 n ∧ SmallDivisorRealExponents.grundy (3 / 2) 1 n = SmallDivisorRealExponents.podFormula (3 / 2) n}.Infinite",
+      "SmallDivisorRealExponents.thm_strict_closed_form": "∀ (r : ℝ), 1 < r → ∀ (n : ℕ), SmallDivisorRealExponents.grundyStrict r n = SmallDivisorRealExponents.closedFormStrict r n ∧ (SmallDivisorRealExponents.grundyStrict r n = 0 ↔ n = 0 ∨ Odd n)",
+      "SmallDivisorRealExponents.thm_strict_int_cutoff": "∀ (r : ℕ),\n  2 ≤ r →\n    ∀ (n : ℕ),\n      2 ≤ n →\n        (have v := padicValNat 2 n;\n          have L := SmallDivisorRealExponents.levelLt (↑r) n;\n          SmallDivisorRealExponents.grundyStrict (↑r) n = if v < L then v + if 1 ≤ v ∧ n = 2 ^ (r * (v + 1)) + 2 ^ v then 1 else 0 else if v = L then L + if 1 ≤ L then 1 else 0 else L + if L = 0 then 1 else 0) ∧\n          ((2 ^ r < n ∧ ¬∃ (k : ℕ), n = (2 ^ r) ^ k) → (SmallDivisorRealExponents.grundyStrict (↑r) n ≠ SmallDivisorRealExponents.grundy (↑r) 1 n ↔ SmallDivisorRealExponents.levelLe (↑r) 1 n ≤ padicValNat 2 n ∨ 1 ≤ padicValNat 2 n ∧ n = 2 ^ (r * (padicValNat 2 n + 1)) + 2 ^ padicValNat 2 n))",
+      "SmallDivisorRealExponents.thm_losing_positions": "∀ (r θ : ℝ),\n  1 < r →\n    1 ≤ θ →\n      ∀ (n : ℕ),\n        SmallDivisorRealExponents.grundy r θ n = 0 ↔\n          ↑n < θ ∨\n            Even ⌈θ⌉₊ ∧ Odd n ∨\n              Odd ⌈θ⌉₊ ∧\n                have n2 := 2 * ⌈2 ^ (r - 1) * θ⌉₊;\n                Even n ∧ n < n2 ∨ Odd n ∧ n2 < n",
+      "SmallDivisorRealExponents.thm_saliquot_zone": "∀ (r θ : ℝ), 1 < r → 0 < θ → θ < 1 → ∀ (n : ℕ), 1 ≤ n → θ * ↑n ^ (r - 1) ≤ 1 → SmallDivisorRealExponents.grundy r θ n = padicValNat 2 n + 1"
+    },
+    "statement_sha256": {
+      "SmallDivisorRealExponents.thm_closed_form": "850b671359bf9fc6260f11438f0df3e1fd2c3696ef99b31e13356f1fea3e4cc6",
+      "SmallDivisorRealExponents.thm_exceptional_set_theta_one": "b82d786c2fc95e564cc2cea221258af933e321108fe57a11c357ba8f9deb1a50",
+      "SmallDivisorRealExponents.thm_pod_formula_exact_and_finite": "3aeaf10e0aedc2f46365ec2debdb730563be99d26df3c6f6b91be454fac7d090",
+      "SmallDivisorRealExponents.thm_pod_formula_n3_n4": "1b92e4b48cc02eed7b9c011463132f7e27d78fbbe874aac67be8be92c26341d2",
+      "SmallDivisorRealExponents.thm_pod_formula_n5_n6": "0661f6a7a002e1db89d58bbd501e680a350d67b873d1fb5d41d1389f3b372ad2",
+      "SmallDivisorRealExponents.thm_strict_closed_form": "f94dda6a2af313c236dab7e16de250e9a1970d51018b66bc0cdfa2313a2f0749",
+      "SmallDivisorRealExponents.thm_strict_int_cutoff": "4395d45597383637aa6d4ce162331a48884695b625fafd2a468f74fc0e513c56",
+      "SmallDivisorRealExponents.thm_losing_positions": "19f9372e04b8960ce12924cf6b1ddf0ac35438d3e1052d9ad003cb05e9650260",
+      "SmallDivisorRealExponents.thm_saliquot_zone": "09c8fbdd8a03fc8355f3029e0de8d2e62367cd0bee05ee19b57cd6cfc1fca1cd"
+    },
+    "binders": {
+      "SmallDivisorRealExponents.thm_closed_form": 6,
+      "SmallDivisorRealExponents.thm_exceptional_set_theta_one": 3,
+      "SmallDivisorRealExponents.thm_pod_formula_exact_and_finite": 2,
+      "SmallDivisorRealExponents.thm_pod_formula_n3_n4": 2,
+      "SmallDivisorRealExponents.thm_pod_formula_n5_n6": 4,
+      "SmallDivisorRealExponents.thm_strict_closed_form": 3,
+      "SmallDivisorRealExponents.thm_strict_int_cutoff": 4,
+      "SmallDivisorRealExponents.thm_losing_positions": 5,
+      "SmallDivisorRealExponents.thm_saliquot_zone": 8
+    },
+    "witness_coverage": {
+      "SmallDivisorRealExponents.thm_closed_form": "required",
+      "SmallDivisorRealExponents.thm_exceptional_set_theta_one": "required",
+      "SmallDivisorRealExponents.thm_pod_formula_exact_and_finite": "required",
+      "SmallDivisorRealExponents.thm_pod_formula_n3_n4": "required",
+      "SmallDivisorRealExponents.thm_pod_formula_n5_n6": "required",
+      "SmallDivisorRealExponents.thm_strict_closed_form": "required",
+      "SmallDivisorRealExponents.thm_strict_int_cutoff": "required",
+      "SmallDivisorRealExponents.thm_losing_positions": "required",
+      "SmallDivisorRealExponents.thm_saliquot_zone": "required"
+    },
+    "nonvacuity": {
+      "SmallDivisorRealExponents.thm_closed_form": "∃ (r : ℝ) (θ : ℝ) (_ : 1 < r) (_ : 1 ≤ θ) (_ : 1 < θ ∨ 6 < 3 ^ r) (n : ℕ), True",
+      "SmallDivisorRealExponents.thm_exceptional_set_theta_one": "∃ (r : ℝ) (_ : 1 < r) (_ : 3 ^ r ≤ 6), True",
+      "SmallDivisorRealExponents.thm_pod_formula_exact_and_finite": "∃ (r : ℝ) (_ : 1 < r), True",
+      "SmallDivisorRealExponents.thm_pod_formula_n3_n4": "∃ (r : ℝ) (_ : 1 < r), True",
+      "SmallDivisorRealExponents.thm_pod_formula_n5_n6": "∃ (x : ℝ) (y : ℝ) (_ : 1 < x) (_ : x < y), True",
+      "SmallDivisorRealExponents.thm_strict_closed_form": "∃ (r : ℝ) (_ : 1 < r) (n : ℕ), True",
+      "SmallDivisorRealExponents.thm_strict_int_cutoff": "∃ (r : ℕ) (_ : 2 ≤ r) (n : ℕ) (_ : 2 ≤ n), True",
+      "SmallDivisorRealExponents.thm_losing_positions": "∃ (r : ℝ) (θ : ℝ) (_ : 1 < r) (_ : 1 ≤ θ) (n : ℕ), True",
+      "SmallDivisorRealExponents.thm_saliquot_zone": "∃ (r : ℝ) (θ : ℝ) (_ : 1 < r) (_ : 0 < θ) (_ : θ < 1) (n : ℕ) (_ : 1 ≤ n) (_ : θ * ↑n ^ (r - 1) ≤ 1), True"
+    },
+    "witnesses": {
+      "SmallDivisorRealExponents.thm_closed_form": [
+        "SmallDivisorRealExponents.Sanity.witness_thm_closed_form"
+      ],
+      "SmallDivisorRealExponents.thm_exceptional_set_theta_one": [
+        "SmallDivisorRealExponents.Sanity.witness_thm_exceptional_set_theta_one"
+      ],
+      "SmallDivisorRealExponents.thm_losing_positions": [
+        "SmallDivisorRealExponents.Sanity.witness_thm_losing_positions"
+      ],
+      "SmallDivisorRealExponents.thm_pod_formula_exact_and_finite": [
+        "SmallDivisorRealExponents.Sanity.witness_thm_pod_formula_exact_and_finite",
+        "SmallDivisorRealExponents.Sanity.witness_thm_pod_formula_n3_n4"
+      ],
+      "SmallDivisorRealExponents.thm_pod_formula_n3_n4": [
+        "SmallDivisorRealExponents.Sanity.witness_thm_pod_formula_exact_and_finite",
+        "SmallDivisorRealExponents.Sanity.witness_thm_pod_formula_n3_n4"
+      ],
+      "SmallDivisorRealExponents.thm_pod_formula_n5_n6": [
+        "SmallDivisorRealExponents.Sanity.witness_thm_pod_formula_n5_n6"
+      ],
+      "SmallDivisorRealExponents.thm_saliquot_zone": [
+        "SmallDivisorRealExponents.Sanity.witness_thm_saliquot_zone"
+      ],
+      "SmallDivisorRealExponents.thm_strict_closed_form": [
+        "SmallDivisorRealExponents.Sanity.witness_thm_strict_closed_form"
+      ],
+      "SmallDivisorRealExponents.thm_strict_int_cutoff": [
+        "SmallDivisorRealExponents.Sanity.witness_thm_strict_int_cutoff"
+      ]
+    },
+    "surface": [
+      "SmallDivisorRealExponents.closedForm",
+      "SmallDivisorRealExponents.levelLe",
+      "SmallDivisorRealExponents.ceilB",
+      "SmallDivisorRealExponents.ceilA",
+      "SmallDivisorRealExponents.closedFormCore",
+      "SmallDivisorRealExponents.grundy",
+      "SmallDivisorRealExponents.legalDivs",
+      "SmallDivisorRealExponents.grundyAux",
+      "SmallDivisorRealExponents.mex",
+      "SmallDivisorRealExponents.mexAux",
+      "SmallDivisorRealExponents.inExcSet",
+      "SmallDivisorRealExponents.podFormula",
+      "SmallDivisorRealExponents.closedFormStrict",
+      "SmallDivisorRealExponents.levelLt",
+      "SmallDivisorRealExponents.grundyStrict",
+      "SmallDivisorRealExponents.legalDivsStrict"
+    ],
+    "domain_model_surface": [
+      "SmallDivisorRealExponents.closedForm",
+      "SmallDivisorRealExponents.levelLe",
+      "SmallDivisorRealExponents.ceilB",
+      "SmallDivisorRealExponents.ceilA",
+      "SmallDivisorRealExponents.closedFormCore",
+      "SmallDivisorRealExponents.grundy",
+      "SmallDivisorRealExponents.legalDivs",
+      "SmallDivisorRealExponents.grundyAux",
+      "SmallDivisorRealExponents.mex",
+      "SmallDivisorRealExponents.mexAux",
+      "SmallDivisorRealExponents.inExcSet",
+      "SmallDivisorRealExponents.podFormula",
+      "SmallDivisorRealExponents.closedFormStrict",
+      "SmallDivisorRealExponents.levelLt",
+      "SmallDivisorRealExponents.grundyStrict",
+      "SmallDivisorRealExponents.legalDivsStrict"
+    ],
+    "footguns": [
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "SmallDivisorRealExponents.inExcSet",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "SmallDivisorRealExponents.levelLe",
+        "details": [
+          "Finset.sup"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "SmallDivisorRealExponents.levelLt",
+        "details": [
+          "Finset.sup"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "modulo_operator",
+        "declaration": "SmallDivisorRealExponents.podFormula",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "SmallDivisorRealExponents.thm_exceptional_set_theta_one",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "SmallDivisorRealExponents.thm_pod_formula_n5_n6",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      }
+    ],
+    "orphan_instances": [],
+    "sanity_theorems": [
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SmallDivisorRealExponents.ceilA"
+        ],
+        "name": "SmallDivisorRealExponents.Sanity.pos_ceilA",
+        "statement": "SmallDivisorRealExponents.ceilA 2 1 1 = 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SmallDivisorRealExponents.ceilA"
+        ],
+        "name": "SmallDivisorRealExponents.Sanity.neg_ceilA",
+        "statement": "SmallDivisorRealExponents.ceilA 2 1 1 ≠ 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SmallDivisorRealExponents.grundyStrict"
+        ],
+        "name": "SmallDivisorRealExponents.Sanity.neg_grundyStrict_two",
+        "statement": "SmallDivisorRealExponents.grundyStrict 2 2 ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "SmallDivisorRealExponents.Sanity.witness_thm_exceptional_set_theta_one",
+        "statement": "∃ (r : ℝ) (_ : 1 < r) (_ : 3 ^ r ≤ 6), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "SmallDivisorRealExponents.Sanity.witness_thm_pod_formula_n3_n4",
+        "statement": "∃ (r : ℝ) (_ : 1 < r), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "SmallDivisorRealExponents.Sanity.witness_thm_losing_positions",
+        "statement": "∃ (r : ℝ) (θ : ℝ) (_ : 1 < r) (_ : 1 ≤ θ) (_n : ℕ), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SmallDivisorRealExponents.closedForm"
+        ],
+        "name": "SmallDivisorRealExponents.Sanity.neg_closedForm_one",
+        "statement": "SmallDivisorRealExponents.closedForm 2 1 1 ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SmallDivisorRealExponents.closedFormStrict"
+        ],
+        "name": "SmallDivisorRealExponents.Sanity.neg_closedFormStrict_two",
+        "statement": "SmallDivisorRealExponents.closedFormStrict 2 2 ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "SmallDivisorRealExponents.Sanity.witness_thm_pod_formula_exact_and_finite",
+        "statement": "∃ (r : ℝ) (_ : 1 < r), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SmallDivisorRealExponents.ceilB"
+        ],
+        "name": "SmallDivisorRealExponents.Sanity.pos_ceilB",
+        "statement": "SmallDivisorRealExponents.ceilB 2 1 0 = 4"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SmallDivisorRealExponents.legalDivs"
+        ],
+        "name": "SmallDivisorRealExponents.Sanity.pos_legalDivs_four",
+        "statement": "2 ∈ SmallDivisorRealExponents.legalDivs 2 1 4"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "SmallDivisorRealExponents.Sanity.witness_thm_strict_closed_form",
+        "statement": "∃ (r : ℝ) (_ : 1 < r) (_n : ℕ), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SmallDivisorRealExponents.legalDivsStrict"
+        ],
+        "name": "SmallDivisorRealExponents.Sanity.neg_legalDivsStrict_four",
+        "statement": "2 ∉ SmallDivisorRealExponents.legalDivsStrict 2 4"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SmallDivisorRealExponents.mex"
+        ],
+        "name": "SmallDivisorRealExponents.Sanity.neg_mex",
+        "statement": "SmallDivisorRealExponents.mex {0, 1} ≠ 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SmallDivisorRealExponents.closedFormCore"
+        ],
+        "name": "SmallDivisorRealExponents.Sanity.pos_closedFormCore",
+        "statement": "SmallDivisorRealExponents.closedFormCore (fun (x : ℕ) => 2) (fun (x : ℕ) => 4) 1 4 = 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SmallDivisorRealExponents.grundyAux",
+          "SmallDivisorRealExponents.legalDivs"
+        ],
+        "name": "SmallDivisorRealExponents.Sanity.pos_grundyAux_zero",
+        "statement": "SmallDivisorRealExponents.grundyAux (SmallDivisorRealExponents.legalDivs 2 1) 0 0 = 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SmallDivisorRealExponents.grundyAux",
+          "SmallDivisorRealExponents.legalDivs"
+        ],
+        "name": "SmallDivisorRealExponents.Sanity.neg_grundyAux_one",
+        "statement": "SmallDivisorRealExponents.grundyAux (SmallDivisorRealExponents.legalDivs 2 1) 1 1 ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "SmallDivisorRealExponents.Sanity.witness_thm_strict_int_cutoff",
+        "statement": "∃ (r : ℕ) (_ : 2 ≤ r) (n : ℕ) (_ : 2 ≤ n), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SmallDivisorRealExponents.mexAux"
+        ],
+        "name": "SmallDivisorRealExponents.Sanity.neg_mexAux",
+        "statement": "SmallDivisorRealExponents.mexAux {0, 2} 0 2 ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "SmallDivisorRealExponents.Sanity.witness_thm_saliquot_zone",
+        "statement": "∃ (r : ℝ) (θ : ℝ) (_ : 1 < r) (_ : 0 < θ) (_ : θ < 1) (n : ℕ) (_ : 1 ≤ n) (_ : θ * ↑n ^ (r - 1) ≤ 1), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SmallDivisorRealExponents.inExcSet"
+        ],
+        "name": "SmallDivisorRealExponents.Sanity.neg_inExcSet_two",
+        "statement": "¬SmallDivisorRealExponents.inExcSet 2 6"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SmallDivisorRealExponents.grundy"
+        ],
+        "name": "SmallDivisorRealExponents.Sanity.pos_grundy_zero",
+        "statement": "SmallDivisorRealExponents.grundy 2 1 0 = 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SmallDivisorRealExponents.closedForm"
+        ],
+        "name": "SmallDivisorRealExponents.Sanity.pos_closedForm_zero",
+        "statement": "SmallDivisorRealExponents.closedForm 2 1 0 = 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SmallDivisorRealExponents.levelLt"
+        ],
+        "name": "SmallDivisorRealExponents.Sanity.pos_levelLt_four",
+        "statement": "SmallDivisorRealExponents.levelLt 2 4 = 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SmallDivisorRealExponents.grundy"
+        ],
+        "name": "SmallDivisorRealExponents.Sanity.neg_grundy_one",
+        "statement": "SmallDivisorRealExponents.grundy 2 1 1 ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SmallDivisorRealExponents.ceilB"
+        ],
+        "name": "SmallDivisorRealExponents.Sanity.neg_ceilB",
+        "statement": "SmallDivisorRealExponents.ceilB 2 1 0 ≠ 3"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SmallDivisorRealExponents.mexAux"
+        ],
+        "name": "SmallDivisorRealExponents.Sanity.pos_mexAux",
+        "statement": "SmallDivisorRealExponents.mexAux {0, 2} 0 2 = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SmallDivisorRealExponents.levelLe"
+        ],
+        "name": "SmallDivisorRealExponents.Sanity.neg_levelLe_four",
+        "statement": "SmallDivisorRealExponents.levelLe 2 1 4 ≠ 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SmallDivisorRealExponents.legalDivs"
+        ],
+        "name": "SmallDivisorRealExponents.Sanity.neg_legalDivs_four",
+        "statement": "4 ∉ SmallDivisorRealExponents.legalDivs 2 1 4"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SmallDivisorRealExponents.grundyStrict"
+        ],
+        "name": "SmallDivisorRealExponents.Sanity.pos_grundyStrict_one",
+        "statement": "SmallDivisorRealExponents.grundyStrict 2 1 = 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SmallDivisorRealExponents.closedFormStrict"
+        ],
+        "name": "SmallDivisorRealExponents.Sanity.pos_closedFormStrict_one",
+        "statement": "SmallDivisorRealExponents.closedFormStrict 2 1 = 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SmallDivisorRealExponents.mex"
+        ],
+        "name": "SmallDivisorRealExponents.Sanity.pos_mex",
+        "statement": "SmallDivisorRealExponents.mex {0, 2} = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SmallDivisorRealExponents.inExcSet"
+        ],
+        "name": "SmallDivisorRealExponents.Sanity.pos_inExcSet_six",
+        "statement": "SmallDivisorRealExponents.inExcSet (3 / 2) 6"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SmallDivisorRealExponents.podFormula"
+        ],
+        "name": "SmallDivisorRealExponents.Sanity.neg_podFormula_three",
+        "statement": "SmallDivisorRealExponents.podFormula 2 3 ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "SmallDivisorRealExponents.Sanity.witness_thm_closed_form",
+        "statement": "∃ (r : ℝ) (θ : ℝ) (_ : 1 < r) (_ : 1 ≤ θ) (_ : 1 < θ ∨ 6 < 3 ^ r) (_n : ℕ), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SmallDivisorRealExponents.podFormula"
+        ],
+        "name": "SmallDivisorRealExponents.Sanity.pos_podFormula_three",
+        "statement": "SmallDivisorRealExponents.podFormula 2 3 = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SmallDivisorRealExponents.closedFormCore"
+        ],
+        "name": "SmallDivisorRealExponents.Sanity.neg_closedFormCore",
+        "statement": "SmallDivisorRealExponents.closedFormCore (fun (x : ℕ) => 2) (fun (x : ℕ) => 4) 1 4 ≠ 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SmallDivisorRealExponents.levelLt"
+        ],
+        "name": "SmallDivisorRealExponents.Sanity.neg_levelLt_four",
+        "statement": "SmallDivisorRealExponents.levelLt 2 4 ≠ 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "SmallDivisorRealExponents.Sanity.witness_thm_pod_formula_n5_n6",
+        "statement": "∃ (x : ℝ) (y : ℝ) (_ : 1 < x) (_ : x < y), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SmallDivisorRealExponents.legalDivsStrict"
+        ],
+        "name": "SmallDivisorRealExponents.Sanity.pos_legalDivsStrict_two",
+        "statement": "1 ∈ SmallDivisorRealExponents.legalDivsStrict 2 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SmallDivisorRealExponents.levelLe"
+        ],
+        "name": "SmallDivisorRealExponents.Sanity.pos_levelLe_four",
+        "statement": "SmallDivisorRealExponents.levelLe 2 1 4 = 1"
+      }
+    ],
+    "definition_tests": {
+      "affirmative": [
+        "SmallDivisorRealExponents.Sanity.pos_ceilA",
+        "SmallDivisorRealExponents.Sanity.pos_ceilB",
+        "SmallDivisorRealExponents.Sanity.pos_closedFormCore",
+        "SmallDivisorRealExponents.Sanity.pos_closedFormStrict_one",
+        "SmallDivisorRealExponents.Sanity.pos_closedForm_zero",
+        "SmallDivisorRealExponents.Sanity.pos_grundyAux_zero",
+        "SmallDivisorRealExponents.Sanity.pos_grundyStrict_one",
+        "SmallDivisorRealExponents.Sanity.pos_grundy_zero",
+        "SmallDivisorRealExponents.Sanity.pos_inExcSet_six",
+        "SmallDivisorRealExponents.Sanity.pos_legalDivsStrict_two",
+        "SmallDivisorRealExponents.Sanity.pos_legalDivs_four",
+        "SmallDivisorRealExponents.Sanity.pos_levelLe_four",
+        "SmallDivisorRealExponents.Sanity.pos_levelLt_four",
+        "SmallDivisorRealExponents.Sanity.pos_mex",
+        "SmallDivisorRealExponents.Sanity.pos_mexAux",
+        "SmallDivisorRealExponents.Sanity.pos_podFormula_three"
+      ],
+      "negative": [
+        "SmallDivisorRealExponents.Sanity.neg_ceilA",
+        "SmallDivisorRealExponents.Sanity.neg_ceilB",
+        "SmallDivisorRealExponents.Sanity.neg_closedFormCore",
+        "SmallDivisorRealExponents.Sanity.neg_closedFormStrict_two",
+        "SmallDivisorRealExponents.Sanity.neg_closedForm_one",
+        "SmallDivisorRealExponents.Sanity.neg_grundyAux_one",
+        "SmallDivisorRealExponents.Sanity.neg_grundyStrict_two",
+        "SmallDivisorRealExponents.Sanity.neg_grundy_one",
+        "SmallDivisorRealExponents.Sanity.neg_inExcSet_two",
+        "SmallDivisorRealExponents.Sanity.neg_legalDivsStrict_four",
+        "SmallDivisorRealExponents.Sanity.neg_legalDivs_four",
+        "SmallDivisorRealExponents.Sanity.neg_levelLe_four",
+        "SmallDivisorRealExponents.Sanity.neg_levelLt_four",
+        "SmallDivisorRealExponents.Sanity.neg_mex",
+        "SmallDivisorRealExponents.Sanity.neg_mexAux",
+        "SmallDivisorRealExponents.Sanity.neg_podFormula_three"
+      ]
+    }
+  },
+  "reader_copy_rewrites": {
+    "lake-manifest.json": {
+      "source_sha256": "1920520635b96edd94554ea0dbdb3e9cad3434a2a0c80eea4483471871f086ad",
+      "reader_sha256": "fec571ab9603b4eb30d5eee2239e50dd41eda554872bb2dba278af5c4c0635dc",
+      "reason": "manifest-name-sync"
+    }
+  }
+}

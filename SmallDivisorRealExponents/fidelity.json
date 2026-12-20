@@ -1,0 +1,338 @@
+{
+  "schema_version": 2,
+  "discipline": "pure-math",
+  "target": "SmallDivisorRealExponents",
+  "sources_sha256": "11e1976773153d080eaabf06cc9cc0cb5b06f0b3610b8ba9895196047ef3fd1e",
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "external_hypotheses": [],
+  "open_problems": [],
+  "claims": [
+    {
+      "claim_id": "C1",
+      "informal_statement": "For every real r > 1 and theta >= 1 with theta > 1 or 3^r > 6, and every natural n >= 0, g_theta(n) = T_theta(n).",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "SmallDivisorRealExponents.thm_closed_form",
+      "lean_statement_sha256": "850b671359bf9fc6260f11438f0df3e1fd2c3696ef99b31e13356f1fea3e4cc6",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SmallDivisorRealExponents.Sanity.witness_thm_closed_form"
+    },
+    {
+      "claim_id": "C2",
+      "informal_statement": "For 1 < r <= log_3 6 at theta = 1, g_1(n) = T_1(n) off E_r = {6, 8, 10} * 2^t (0 <= t < floor(1/(r-1))), and at each exceptional position the exact values are t + 2 + [(3*2^t)^r <= 6*2^t], t + 1, and t + 2, all differing from T_1.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "SmallDivisorRealExponents.thm_exceptional_set_theta_one",
+      "lean_statement_sha256": "b82d786c2fc95e564cc2cea221258af933e321108fe57a11c357ba8f9deb1a50",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SmallDivisorRealExponents.Sanity.witness_thm_exceptional_set_theta_one"
+    },
+    {
+      "claim_id": "C3",
+      "informal_statement": "For every real r > 1, characterizes exactly when g_1(n) != F_r(n) for n >= 1 outside E_r, and proves {n : g_1(n) != F_r(n)} is finite iff {i : A_i odd} is finite.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "SmallDivisorRealExponents.thm_pod_formula_exact_and_finite",
+      "lean_statement_sha256": "3aeaf10e0aedc2f46365ec2debdb730563be99d26df3c6f6b91be454fac7d090",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SmallDivisorRealExponents.Sanity.witness_thm_pod_formula_exact_and_finite"
+    },
+    {
+      "claim_id": "C4",
+      "informal_statement": "For real r > 1, if 2^r = 4b (integer b >= 1) then g_1(n) = F_r(n) for all n >= 1; if 2^r = 2a (odd integer a >= 3) then g_1(n) equals v for v < L, L + 1 for v = L, and L for v > L.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "SmallDivisorRealExponents.thm_pod_formula_n3_n4",
+      "lean_statement_sha256": "1b92e4b48cc02eed7b9c011463132f7e27d78fbbe874aac67be8be92c26341d2",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SmallDivisorRealExponents.Sanity.witness_thm_pod_formula_n3_n4"
+    },
+    {
+      "claim_id": "C5",
+      "informal_statement": "Every open interval (x, y) subset (1, inf) contains r with infinitely many failures g_1(n) != F_r(n); at r = 3/2, there are infinitely many failures and infinitely many agreements with n >= 2^(3/2) and v_2(n) >= L(n).",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "SmallDivisorRealExponents.thm_pod_formula_n5_n6",
+      "lean_statement_sha256": "0661f6a7a002e1db89d58bbd501e680a350d67b873d1fb5d41d1389f3b372ad2",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SmallDivisorRealExponents.Sanity.witness_thm_pod_formula_n5_n6"
+    },
+    {
+      "claim_id": "C6",
+      "informal_statement": "In the strict cutoff game d^r < n (r > 1), gs_r(n) = Ts_r(n) for all n >= 0 and gs_r(n) = 0 iff n = 0 or n is odd.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "SmallDivisorRealExponents.thm_strict_closed_form",
+      "lean_statement_sha256": "f94dda6a2af313c236dab7e16de250e9a1970d51018b66bc0cdfa2313a2f0749",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SmallDivisorRealExponents.Sanity.witness_thm_strict_closed_form"
+    },
+    {
+      "claim_id": "C7",
+      "informal_statement": "For integer r >= 2 and n >= 2, gives the explicit strict-cutoff formula and proves that for n > 2^r not a power of 2^r, gs_r(n) != g_1(n) iff v_2(n) >= L_1(n) or (v_2(n) >= 1 and n = 2^(r(v_2(n)+1)) + 2^v_2(n)).",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "SmallDivisorRealExponents.thm_strict_int_cutoff",
+      "lean_statement_sha256": "4395d45597383637aa6d4ce162331a48884695b625fafd2a468f74fc0e513c56",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SmallDivisorRealExponents.Sanity.witness_thm_strict_int_cutoff"
+    },
+    {
+      "claim_id": "C8",
+      "informal_statement": "For real r > 1, theta >= 1, and n >= 0, classifies all losing positions g_theta(n) = 0 by parity of ceil(theta) and n relative to n_2 = 2 * ceil(2^(r-1) * theta).",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "SmallDivisorRealExponents.thm_losing_positions",
+      "lean_statement_sha256": "19f9372e04b8960ce12924cf6b1ddf0ac35438d3e1052d9ad003cb05e9650260",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SmallDivisorRealExponents.Sanity.witness_thm_losing_positions"
+    },
+    {
+      "claim_id": "C9",
+      "informal_statement": "Proposition 9 (Lemma S, verified Iannucci-Larsson saliquot specialization): for real r > 1, 0 < theta < 1, and n >= 1 with theta * n^(r-1) <= 1, g_theta(n) = v_2(n) + 1.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "SmallDivisorRealExponents.thm_saliquot_zone",
+      "lean_statement_sha256": "09c8fbdd8a03fc8355f3029e0de8d2e62367cd0bee05ee19b57cd6cfc1fca1cd",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SmallDivisorRealExponents.Sanity.witness_thm_saliquot_zone"
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "declaration": "SmallDivisorRealExponents.inExcSet",
+      "kind": "division_operator",
+      "justification": "Real r−1 is positive on every claimed use. The reciprocal is positive, so natural floor agrees with floor. The upper index is excluded even at an integral reciprocal."
+    },
+    {
+      "declaration": "SmallDivisorRealExponents.levelLe",
+      "kind": "junk_value_api",
+      "justification": "The natural supremum of the empty set is 0, as specified below θ. Otherwise k=0 qualifies. The bound k < 2^k ≤ 2^(rk)·θ ensures completeness."
+    },
+    {
+      "declaration": "SmallDivisorRealExponents.levelLt",
+      "kind": "junk_value_api",
+      "justification": "For r>1 the strict set is empty exactly at n≤1, where the formula returns 0 directly. At n≥2, k=0 qualifies and k < 2^k ≤ 2^(rk) bounds the search."
+    },
+    {
+      "declaration": "SmallDivisorRealExponents.podFormula",
+      "kind": "modulo_operator",
+      "justification": "The remainder uses naturals with fixed divisor 2, giving parity only below 2^r. At n=0 it returns 0."
+    },
+    {
+      "declaration": "SmallDivisorRealExponents.thm_exceptional_set_theta_one",
+      "kind": "division_operator",
+      "justification": "Real division has r−1>0. Since 3^r ≤ 6 < 9 implies r<2, K=⌊1/(r−1)⌋≥1. Both ranges use t<K."
+    },
+    {
+      "declaration": "SmallDivisorRealExponents.thm_pod_formula_n5_n6",
+      "kind": "division_operator",
+      "justification": "All occurrences of 3/2 are real, including the exponent in the lower bound. The denominator is nonzero and the quotient is 1.5."
+    },
+    {
+      "declaration": "SmallDivisorRealExponents.ceilA",
+      "kind": "nat_truncating_sub",
+      "justification": "The exponent uses real r - 1 multiplied by i cast to ℝ. Nat.ceil applies only to the resulting scaled power."
+    },
+    {
+      "declaration": "SmallDivisorRealExponents.ceilB",
+      "kind": "nat_truncating_sub",
+      "justification": "Here r : ℝ, so (r - 1) * ↑i + r uses real subtraction. The natural ceiling is taken after multiplication by θ."
+    },
+    {
+      "declaration": "SmallDivisorRealExponents.closedFormStrict",
+      "kind": "nat_truncating_sub",
+      "justification": "Both floor expressions use r - 1 in ℝ. The natural operations after rounding add one to each floor."
+    },
+    {
+      "declaration": "SmallDivisorRealExponents.grundyAux",
+      "kind": "nat_truncating_sub",
+      "justification": "The subtraction n - d is natural. Both game wrappers supply moves from Finset.Icc 1 n, so 1 ≤ d ≤ n at every step. Underflow is impossible and d = n correctly reaches zero. An arbitrary move function need not have this property."
+    },
+    {
+      "declaration": "SmallDivisorRealExponents.inExcSet",
+      "kind": "nat_truncating_sub",
+      "justification": "The denominator r - 1 is real and positive for all claimed r > 1. Nat.floor acts on the real reciprocal, preserving the intended bound on t."
+    },
+    {
+      "declaration": "SmallDivisorRealExponents.thm_exceptional_set_theta_one",
+      "kind": "nat_truncating_sub",
+      "justification": "The binder r : ℝ and hypothesis hr1 give real r - 1 > 0. The strict bound t < Nat.floor (1 / (r - 1)) rounds only after real division."
+    },
+    {
+      "declaration": "SmallDivisorRealExponents.thm_losing_positions",
+      "kind": "nat_truncating_sub",
+      "justification": "The exponent r - 1 in the threshold n₂ uses real subtraction with r > 1. The power is scaled by θ before taking the ceiling and doubling."
+    },
+    {
+      "declaration": "SmallDivisorRealExponents.thm_saliquot_zone",
+      "kind": "nat_truncating_sub",
+      "justification": "The exponent r - 1 is real and positive by hr. The base n is cast to ℝ and the zone condition compares the real product with 1, including equality."
+    }
+  ],
+  "domain_model_checks": [
+    {
+      "decl": "SmallDivisorRealExponents.mexAux",
+      "discipline": "pure-math",
+      "canonical_reference": "The informal claim ledger, Game preamble, bounded search for mex",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The extracted equations scan [j,j+f) for the first gap and otherwise return j+f unchecked."
+    },
+    {
+      "decl": "SmallDivisorRealExponents.mex",
+      "discipline": "pure-math",
+      "canonical_reference": "The informal claim ledger, Game preamble, least missing natural",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Starting at 0 with size m, reaching m means all m smaller naturals exhaust S. Thus m is missing, including when m=0."
+    },
+    {
+      "decl": "SmallDivisorRealExponents.grundyAux",
+      "discipline": "pure-math",
+      "canonical_reference": "The informal claim ledger, Game preamble, recursive mex of options",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The extracted successor equation takes mex of the image at x−d. Every legal child has x−d ≤ x−1 and enough remaining fuel. Fuel zero is reached only at heap zero under this invariant."
+    },
+    {
+      "decl": "SmallDivisorRealExponents.legalDivs",
+      "discipline": "pure-math",
+      "canonical_reference": "The informal claim ledger, Game preamble, moves in Γ(r,θ)",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Icc 1 n retains every positive divisor of positive n, including n. At zero the positive real cap excludes all d. The comparison θ·d^r ≤ n includes equality."
+    },
+    {
+      "decl": "SmallDivisorRealExponents.legalDivsStrict",
+      "discipline": "pure-math",
+      "canonical_reference": "The informal claim ledger, C6, strict moves",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The same interval and divisibility test use d^r < n in ℝ. Neither 0 nor 1 admits a move."
+    },
+    {
+      "decl": "SmallDivisorRealExponents.grundy",
+      "discipline": "pure-math",
+      "canonical_reference": "The informal claim ledger, Game preamble, gθ(n)",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Both arguments start at n. The same r,θ govern every position, including the move to zero allowed in C9."
+    },
+    {
+      "decl": "SmallDivisorRealExponents.grundyStrict",
+      "discipline": "pure-math",
+      "canonical_reference": "The informal claim ledger, C6, gsᵣ(n)",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Fuel n suffices by descent. Every recursive position uses the strict move set at the same r."
+    },
+    {
+      "decl": "SmallDivisorRealExponents.ceilA",
+      "discipline": "pure-math",
+      "canonical_reference": "The informal claim ledger, Game preamble, Aᵢ",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The natural ceiling rounds the positive real product 2^((r−1)i)·θ, including θ in the rounding."
+    },
+    {
+      "decl": "SmallDivisorRealExponents.ceilB",
+      "discipline": "pure-math",
+      "canonical_reference": "The informal claim ledger, Game preamble, Bᵢ",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The +r is inside the exponent and θ multiplies before taking the natural ceiling."
+    },
+    {
+      "decl": "SmallDivisorRealExponents.levelLe",
+      "discipline": "pure-math",
+      "canonical_reference": "The informal claim ledger, Game preamble, Lθ(n)",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Indices 0 through n suffice since k < 2^k ≤ 2^(rk)·θ. The non-strict test and empty default agree with the definition."
+    },
+    {
+      "decl": "SmallDivisorRealExponents.levelLt",
+      "discipline": "pure-math",
+      "canonical_reference": "The informal claim ledger, C6–C7, Ls(n)",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The strict test excludes equality. Since k < 2^k ≤ 2^(rk), no qualifying k is lost. The empty case is bypassed."
+    },
+    {
+      "decl": "SmallDivisorRealExponents.closedFormCore",
+      "discipline": "pure-math",
+      "canonical_reference": "The informal claim ledger, Game preamble and C6, shared three cases",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "For v<L increment v only for both odd entries and n=2^v·Bᵥ. At v=L increment L for odd A_L, above L increment L for even A_L."
+    },
+    {
+      "decl": "SmallDivisorRealExponents.closedForm",
+      "discipline": "pure-math",
+      "canonical_reference": "The informal claim ledger, Game preamble, Tθ(n)",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Return 0 for real n<θ. Equality enters the core with the same r,θ in both ceilings and the inclusive level."
+    },
+    {
+      "decl": "SmallDivisorRealExponents.closedFormStrict",
+      "discipline": "pure-math",
+      "canonical_reference": "The informal claim ledger, C6, Tsᵣ(n)",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Zero through 1. Otherwise use the strict level and floor plus one for both positive powers with exponents (r−1)i and (r−1)i+r, even at integers."
+    },
+    {
+      "decl": "SmallDivisorRealExponents.podFormula",
+      "discipline": "pure-math",
+      "canonical_reference": "The informal claim ledger, C3, Fᵣ(n)",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Below real 2^r return parity. At equality and above take min(v₂(n), L₁(n)+1)."
+    },
+    {
+      "decl": "SmallDivisorRealExponents.inExcSet",
+      "discipline": "pure-math",
+      "canonical_reference": "The informal claim ledger, Game preamble and C2–C3, Eᵣ",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The gate 3^r ≤ 6 includes equality. A single natural t strictly below the floored reciprocal scales 6, 8 or 10 by 2^t."
+    }
+  ],
+  "scope": {
+    "summary": "All nine compared statements match C1–C9 on their stated domains. The 16 definitions implement the specified games and formulas. The signoffs cover six kernel flags and eight additional subtraction flags from the source scanner.",
+    "disclosures": [
+      "The nine intentional Challenge placeholders are separate from the 86 library axiom queries. The axiom finding covers those named declarations.",
+      "Witnesses cover the outer binders. C3 and C4 share an existential type and use their respective namesake witnesses. The definition tests are examples, not exhaustive checks.",
+      "For 0<θ<1 only the C9 zone is covered. The README opening must be read with this limitation. No finding on novelty or any broader regime.",
+      "All nine compared claims are treated as main claims. Model identity and sandbox metadata follow the supplied seat brief."
+    ]
+  }
+}

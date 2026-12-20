@@ -1,0 +1,165 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Capped Divisor Subtraction Games with Real Exponents: Closed Form, Exceptional Set, and Survival Dichotomy"
+  description: "In the one-heap impartial game Gamma(r, theta) for real r > 1 and theta > 0, moves subtract a divisor d | n with theta * d^r <= n (or d^r < n strictly). This Lean 4 formalization proves all 9 compared declarations (8 main theorems plus 1 verified saliquot specialization): the closed form T_theta(n) for theta >= 1 (theta > 1 or 3^r > 6); the finite exceptional set {6, 8, 10} * 2^t (0 <= t < floor(1/(r-1))) and exact values at theta = 1, 1 < r <= log_3 6; the survival dichotomy against the integer-r law (2^r = 4b for integer b >= 1, 2^r = 2a for odd integer a >= 3, dense infinite-failure exponents, and r = 3/2); the strict-cutoff closed form and integer-r law; losing positions for theta >= 1; and the saliquot specialization g_theta(n) = v_2(n) + 1 for 0 < theta < 1 and n >= 1 with theta * n^(r-1) <= 1. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/small-divisor-subtraction-game-real-exponents"
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["91A46", "11A05"]
+
+sources:
+  - title: "Capped Divisor Subtraction Games with Real Exponents: Closed Form, Exceptional Set, and Survival Dichotomy"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/small-divisor-subtraction-game-real-exponents"
+    type: paper
+    location: "https://mathdiscoveries.org/results/small-divisor-subtraction-game-real-exponents"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "Companion archive page. Self-posed real-exponent extension of the companion integer-exponent preprint 'The Small-Divisor Subtraction Game: Sprague-Grundy Values as a Capped 2-Adic Valuation' (small-divisor-subtraction-game-g-n-min-v-2-n-flo); generated and checked by AI systems. No human mathematician has yet refereed the proof."
+  - title: "Game values of arithmetic functions"
+    authors:
+      - "D. E. Iannucci"
+      - "U. Larsson"
+    id: "https://arxiv.org/abs/2101.07608"
+    type: paper
+    location: "arXiv:2101.07608v3; in Combinatorial Game Theory, De Gruyter (2022), 245-280; doi:10.1515/9783110755411-014"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source for the uncapped divisor subtraction game saliquot (Theorem 2: SG(n) = v_2(n) + 1 for n >= 1); arXiv:2101.07608v3 read, book chapter unread."
+  - title: "Two Games on Arithmetic Functions: SALIQUANT and NONTOTIENT"
+    authors:
+      - "P. Ellis"
+      - "J. Shi"
+      - "T. A. Thanatipanonda"
+      - "A. Tu"
+    id: "https://arxiv.org/abs/2309.01231"
+    type: paper
+    location: "Discrete Math. Lett. 12 (2023), 209-216; arXiv:2309.01231v1; doi:10.47443/dml.2023.154"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source on related impartial games on arithmetic functions: SALIQUANT (subtract a non-divisor of n) and NONTOTIENT (single move subtracting phi(n), the number of totatives of n, from n); arXiv v1 abstract and Zbl 1549.91035 read."
+  - title: "Sprague-Grundy Functions for Certain Infinite Acyclic Graphs"
+    authors:
+      - "A. Meyerowitz"
+    id: "https://doi.org/10.1007/978-3-031-52969-6_33"
+    type: paper
+    location: "in Combinatorics, Graph Theory and Computing (SEICCGTC 2021), Springer Proc. Math. Stat. 448 (2024), 393-402; open NSF copy read"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source studying uncapped subtract-a-divisor (SAD) restricted to intervals of positions; open NSF copy read, Springer publisher page unread."
+  - title: "Nim-value of the SALIQUANT game at 2n (OEIS A365533)"
+    authors:
+      - "OEIS Foundation"
+    id: "https://oeis.org/A365533"
+    type: other
+    location: "https://oeis.org/A365533"
+    relationship: background
+    author_endorsement: n/a
+    note: "Related OEIS entry for the non-divisor game SALIQUANT (entry read)."
+  - title: "Sprague-Grundy Value for Common Divisor Nim"
+    authors:
+      - "R. Nohagi"
+    id: "https://arxiv.org/abs/2312.05466"
+    type: paper
+    location: "arXiv:2312.05466v1 (2023)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source on multi-heap Common Divisor Nim (abstract read)."
+  - title: "Odd case of 2-pile divisor Nim"
+    authors:
+      - "T. Morisawa"
+    id: "https://doi.org/10.1007/s00182-025-00948-0"
+    type: paper
+    location: "Int. J. Game Theory 54 (2025), 21; doi:10.1007/s00182-025-00948-0"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source on multi-heap 2-pile divisor Nim (full text read)."
+  - title: "Removing m from m-pile Divisor Nim"
+    authors:
+      - "S. Tyagi"
+    id: "https://arxiv.org/abs/2610.06925"
+    type: paper
+    location: "arXiv:2610.06925v1 (2026)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source on multi-heap m-pile Divisor Nim (full text read)."
+  - title: "Ueber mathematische Kampfspiele"
+    authors:
+      - "R. Sprague"
+    id: "https://zbmath.org/0013.29004"
+    type: paper
+    location: "Tohoku Math. J. 41 (1936), 438-444; Zbl 0013.29004"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "General background reference for Sprague-Grundy theory (zbMATH/JFM review only)."
+  - title: "Combinatorial Game Theory"
+    authors:
+      - "A. N. Siegel"
+    id: "https://doi.org/10.1090/gsm/146"
+    type: book
+    location: "Graduate Studies in Mathematics 146, AMS (2013); doi:10.1090/gsm/146"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Standard textbook reference for normal-play impartial games (zbMATH review Zbl 1288.91003 only)."
+
+related_formalizations:
+  - id: "https://mathdiscoveries.org/results/small-divisor-subtraction-game-g-n-min-v-2-n-flo"
+    title: "The Small-Divisor Subtraction Game: Sprague-Grundy Values as a Capped 2-Adic Valuation (SmallDivisorGame)"
+    url: "https://mathdiscoveries.org/results/small-divisor-subtraction-game-g-n-min-v-2-n-flo"
+    note: "Companion integer-exponent (r >= 2) AI-assisted preprint and Lean 4 formalization."
+
+status:
+  scope: "Proves all 8 main theorems (Theorems 1-8, C1-C8) plus 1 verified Iannucci-Larsson saliquot specialization (Proposition 9 / Lemma S, C9) = 9 of 9 compared declarations in comparator.json, plus 77 supporting public library lemmas and theorems (86 explicitly listed theorems and lemmas audited for axioms in SmallDivisorRealExponents/Verify.lean) in Lean 4 (v4.35.0) with Mathlib, with zero sorry outside Challenge.lean's 9 intentional specification placeholders, zero native_decide, and standard axioms only. For 0 < theta < 1, only the saliquot specialization theta * n^(r-1) <= 1 (Proposition 9 / Lemma S) is proved; the general 0 < theta < 1 regime beyond that zone remains open."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI systems"
+      tool_setup: "Human maintainer (Tyler B. Hughes) selected the problem scope, operated the automated workflow, and curated the repository without manually authoring or refereeing proofs; autonomous AI systems discovered the mathematical proofs and wrote the Lean 4 formalization; mechanical proof checking is performed by the Lean 4 kernel (lake build and SmallDivisorRealExponents/Verify.lean axiom checks), with Palomar Comparator verification running after submission."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "GCP c2-standard-8 warm Lean build"
+      prompting_notes: "The human maintainer operated the automated discovery and formalization pipeline; AI systems formalized the real-exponent halving engine (lemmas L1, LE, LO1, LO2, LH and Corollaries C1-C2), the seeded exceptional-set defect propagation (Theorem X), the survival dichotomy against the integer-exponent formula (Theorems N1-N6), the strict cutoff theta -> 1+ reduction (Theorems B1-B4), losing positions (Theorem A1), and the saliquot specialization (Proposition 9 / Lemma S)."
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI systems (automated statement-fidelity assessment)"
+  notes: "Full-kernel Lean 4.35.0 build verified in SmallDivisorRealExponents/receipt.json (86 explicitly listed theorems and lemmas audited for axioms (9 compared + 77 supporting) in SmallDivisorRealExponents/Verify.lean, zero sorry in Solution.lean and the library modules, zero native_decide, standard axioms only; Solution.lean matches all 9 compared theorems of Challenge.lean via comparator.json). Automated statement-fidelity assessment recorded in SmallDivisorRealExponents/fidelity.json, comparing the 9 formal theorem statements against the informal statements across 9 of 9 compared theorems in comparator.json, auditing all 16 specification definitions, 9 hypothesis-satisfiability witnesses, 32 definition tests in Sanity.lean, and all 14 flagged arithmetic/API domain guards. No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "SmallDivisorRealExponents"
+  theorems:
+    - name: "thm_closed_form"
+      informal: "For every real r > 1 and theta >= 1 with theta > 1 or 3^r > 6, and every natural n >= 0, g_theta(n) = T_theta(n)."
+    - name: "thm_exceptional_set_theta_one"
+      informal: "For 1 < r <= log_3 6 at theta = 1, g_1(n) = T_1(n) off E_r = {6, 8, 10} * 2^t (0 <= t < floor(1/(r-1))), and at each exceptional position the exact values are t + 2 + [(3*2^t)^r <= 6*2^t], t + 1, and t + 2, all differing from T_1."
+    - name: "thm_pod_formula_exact_and_finite"
+      informal: "For every real r > 1, characterizes exactly when g_1(n) != F_r(n) for n >= 1 outside E_r, and proves {n : g_1(n) != F_r(n)} is finite iff {i : A_i odd} is finite."
+    - name: "thm_pod_formula_n3_n4"
+      informal: "For real r > 1, if 2^r = 4b (integer b >= 1) then g_1(n) = F_r(n) for all n >= 1; if 2^r = 2a (odd integer a >= 3) then g_1(n) equals v for v < L, L + 1 for v = L, and L for v > L."
+    - name: "thm_pod_formula_n5_n6"
+      informal: "Every open interval (x, y) subset (1, inf) contains r with infinitely many failures g_1(n) != F_r(n); at r = 3/2, there are infinitely many failures and infinitely many agreements with n >= 2^(3/2) and v_2(n) >= L(n)."
+    - name: "thm_strict_closed_form"
+      informal: "In the strict cutoff game d^r < n (r > 1), gs_r(n) = Ts_r(n) for all n >= 0 and gs_r(n) = 0 iff n = 0 or n is odd."
+    - name: "thm_strict_int_cutoff"
+      informal: "For integer r >= 2 and n >= 2, gives the explicit strict-cutoff formula and proves that for n > 2^r not a power of 2^r, gs_r(n) != g_1(n) iff v_2(n) >= L_1(n) or (v_2(n) >= 1 and n = 2^(r(v_2(n)+1)) + 2^v_2(n))."
+    - name: "thm_losing_positions"
+      informal: "For real r > 1, theta >= 1, and n >= 0, classifies all losing positions g_theta(n) = 0 by parity of ceil(theta) and n relative to n_2 = 2 * ceil(2^(r-1) * theta)."
+    - name: "thm_saliquot_zone"
+      informal: "Proposition 9 (Lemma S, verified Iannucci-Larsson saliquot specialization): for real r > 1, 0 < theta < 1, and n >= 1 with theta * n^(r-1) <= 1, g_theta(n) = v_2(n) + 1."

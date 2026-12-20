@@ -1,0 +1,293 @@
+{
+  "definitions": [
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "equations": [
+        {
+          "cast_targets": [
+            "Nat.cast : ℕ → ℝ"
+          ],
+          "name": "SmallDivisorRealExponents.ceilA.eq_1",
+          "statement": "∀ (r θ : ℝ) (i : ℕ), SmallDivisorRealExponents.ceilA r θ i = ⌈2 ^ ((r - 1) * (↑i : ℝ)) * θ⌉₊"
+        }
+      ],
+      "kind": "def",
+      "name": "SmallDivisorRealExponents.ceilA",
+      "type": "ℝ → ℝ → ℕ → ℕ",
+      "value": "fun (r θ : ℝ) (i : ℕ) => ⌈2 ^ ((r - 1) * ↑i) * θ⌉₊",
+      "value_typed": "fun (r θ : ℝ) (i : ℕ) => ⌈2 ^ ((r - 1) * (↑i : ℝ)) * θ⌉₊"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "SmallDivisorRealExponents.ceilB",
+      "type": "ℝ → ℝ → ℕ → ℕ",
+      "value": "fun (r θ : ℝ) (i : ℕ) => ⌈2 ^ ((r - 1) * ↑i + r) * θ⌉₊",
+      "value_typed": "fun (r θ : ℝ) (i : ℕ) => ⌈2 ^ ((r - 1) * (↑i : ℝ) + r) * θ⌉₊"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "SmallDivisorRealExponents.closedForm",
+      "type": "ℝ → ℝ → ℕ → ℕ",
+      "value": "fun (r θ : ℝ) (n : ℕ) =>\n  if ↑n < θ then 0\n  else\n    SmallDivisorRealExponents.closedFormCore (SmallDivisorRealExponents.ceilA r θ) (SmallDivisorRealExponents.ceilB r θ)\n      (SmallDivisorRealExponents.levelLe r θ n) n",
+      "value_typed": "fun (r θ : ℝ) (n : ℕ) =>\n  if (↑n : ℝ) < θ then 0\n  else\n    SmallDivisorRealExponents.closedFormCore (SmallDivisorRealExponents.ceilA r θ) (SmallDivisorRealExponents.ceilB r θ)\n      (SmallDivisorRealExponents.levelLe r θ n) n"
+    },
+    {
+      "kind": "def",
+      "name": "SmallDivisorRealExponents.closedFormCore",
+      "type": "(ℕ → ℕ) → (ℕ → ℕ) → ℕ → ℕ → ℕ",
+      "value": "fun (A B : ℕ → ℕ) (L n : ℕ) =>\n  have v := padicValNat 2 n;\n  if v < L then v + if Odd (A v) ∧ Odd (B v) ∧ n = 2 ^ v * B v then 1 else 0\n  else if v = L then L + if Odd (A L) then 1 else 0 else L + if Even (A L) then 1 else 0"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "SmallDivisorRealExponents.closedFormStrict",
+      "type": "ℝ → ℕ → ℕ",
+      "value": "fun (r : ℝ) (n : ℕ) =>\n  if n ≤ 1 then 0\n  else\n    SmallDivisorRealExponents.closedFormCore (fun (i : ℕ) => ⌊2 ^ ((r - 1) * ↑i)⌋₊ + 1)\n      (fun (i : ℕ) => ⌊2 ^ ((r - 1) * ↑i + r)⌋₊ + 1) (SmallDivisorRealExponents.levelLt r n) n",
+      "value_typed": "fun (r : ℝ) (n : ℕ) =>\n  if n ≤ 1 then 0\n  else\n    SmallDivisorRealExponents.closedFormCore (fun (i : ℕ) => ⌊2 ^ ((r - 1) * (↑i : ℝ))⌋₊ + 1)\n      (fun (i : ℕ) => ⌊2 ^ ((r - 1) * (↑i : ℝ) + r)⌋₊ + 1) (SmallDivisorRealExponents.levelLt r n) n"
+    },
+    {
+      "kind": "def",
+      "name": "SmallDivisorRealExponents.grundy",
+      "type": "ℝ → ℝ → ℕ → ℕ",
+      "value": "fun (r θ : ℝ) (n : ℕ) => SmallDivisorRealExponents.grundyAux (SmallDivisorRealExponents.legalDivs r θ) n n"
+    },
+    {
+      "equations": [
+        {
+          "name": "SmallDivisorRealExponents.grundyAux.eq_1",
+          "statement": "∀ (moves : ℕ → Finset ℕ) (x : ℕ), SmallDivisorRealExponents.grundyAux moves 0 x = 0"
+        },
+        {
+          "name": "SmallDivisorRealExponents.grundyAux.eq_2",
+          "statement": "∀ (moves : ℕ → Finset ℕ) (x f : ℕ), SmallDivisorRealExponents.grundyAux moves f.succ x = SmallDivisorRealExponents.mex (Finset.image (fun (d : ℕ) => SmallDivisorRealExponents.grundyAux moves f (x - d)) (moves x))"
+        }
+      ],
+      "kind": "def",
+      "name": "SmallDivisorRealExponents.grundyAux",
+      "type": "(ℕ → Finset ℕ) → ℕ → ℕ → ℕ",
+      "value": "fun (moves : ℕ → Finset ℕ) (x x_1 : ℕ) =>\n  Nat.brecOn (motive := fun (x : ℕ) => ℕ → ℕ) x (SmallDivisorRealExponents.grundyAux._f moves) x_1"
+    },
+    {
+      "kind": "def",
+      "name": "SmallDivisorRealExponents.grundyStrict",
+      "type": "ℝ → ℕ → ℕ",
+      "value": "fun (r : ℝ) (n : ℕ) => SmallDivisorRealExponents.grundyAux (SmallDivisorRealExponents.legalDivsStrict r) n n"
+    },
+    {
+      "equations": [
+        {
+          "name": "SmallDivisorRealExponents.inExcSet.eq_1",
+          "statement": "∀ (r : ℝ) (n : ℕ), SmallDivisorRealExponents.inExcSet r n = (3 ^ r ≤ 6 ∧ ∃ t < ⌊1 / (r - 1)⌋₊, n = 6 * 2 ^ t ∨ n = 8 * 2 ^ t ∨ n = 10 * 2 ^ t)"
+        }
+      ],
+      "kind": "def",
+      "name": "SmallDivisorRealExponents.inExcSet",
+      "type": "ℝ → ℕ → Prop",
+      "value": "fun (r : ℝ) (n : ℕ) => 3 ^ r ≤ 6 ∧ ∃ t < ⌊1 / (r - 1)⌋₊, n = 6 * 2 ^ t ∨ n = 8 * 2 ^ t ∨ n = 10 * 2 ^ t"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "SmallDivisorRealExponents.legalDivs",
+      "type": "ℝ → ℝ → ℕ → Finset ℕ",
+      "value": "fun (r θ : ℝ) (n : ℕ) => {d ∈ Finset.Icc 1 n | d ∣ n ∧ θ * ↑d ^ r ≤ ↑n}",
+      "value_typed": "fun (r θ : ℝ) (n : ℕ) => {d ∈ Finset.Icc 1 n | d ∣ n ∧ θ * (↑d : ℝ) ^ r ≤ (↑n : ℝ)}"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "SmallDivisorRealExponents.legalDivsStrict",
+      "type": "ℝ → ℕ → Finset ℕ",
+      "value": "fun (r : ℝ) (n : ℕ) => {d ∈ Finset.Icc 1 n | d ∣ n ∧ ↑d ^ r < ↑n}",
+      "value_typed": "fun (r : ℝ) (n : ℕ) => {d ∈ Finset.Icc 1 n | d ∣ n ∧ (↑d : ℝ) ^ r < (↑n : ℝ)}"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "SmallDivisorRealExponents.levelLe",
+      "type": "ℝ → ℝ → ℕ → ℕ",
+      "value": "fun (r θ : ℝ) (n : ℕ) => {k ∈ Finset.range (n + 1) | 2 ^ (r * ↑k) * θ ≤ ↑n}.sup id",
+      "value_typed": "fun (r θ : ℝ) (n : ℕ) => {k ∈ Finset.range (n + 1) | 2 ^ (r * (↑k : ℝ)) * θ ≤ (↑n : ℝ)}.sup id"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "SmallDivisorRealExponents.levelLt",
+      "type": "ℝ → ℕ → ℕ",
+      "value": "fun (r : ℝ) (n : ℕ) => {k ∈ Finset.range (n + 1) | 2 ^ (r * ↑k) < ↑n}.sup id",
+      "value_typed": "fun (r : ℝ) (n : ℕ) => {k ∈ Finset.range (n + 1) | 2 ^ (r * (↑k : ℝ)) < (↑n : ℝ)}.sup id"
+    },
+    {
+      "kind": "def",
+      "name": "SmallDivisorRealExponents.mex",
+      "type": "Finset ℕ → ℕ",
+      "value": "fun (S : Finset ℕ) => SmallDivisorRealExponents.mexAux S 0 S.card"
+    },
+    {
+      "equations": [
+        {
+          "name": "SmallDivisorRealExponents.mexAux.eq_1",
+          "statement": "∀ (S : Finset ℕ) (x : ℕ), SmallDivisorRealExponents.mexAux S x 0 = x"
+        },
+        {
+          "name": "SmallDivisorRealExponents.mexAux.eq_2",
+          "statement": "∀ (S : Finset ℕ) (x f : ℕ), SmallDivisorRealExponents.mexAux S x f.succ = if x ∈ S then SmallDivisorRealExponents.mexAux S (x + 1) f else x"
+        }
+      ],
+      "kind": "def",
+      "name": "SmallDivisorRealExponents.mexAux",
+      "type": "Finset ℕ → ℕ → ℕ → ℕ",
+      "value": "fun (S : Finset ℕ) (x x_1 : ℕ) =>\n  Nat.brecOn (motive := fun (x : ℕ) => ℕ → ℕ) x_1 (SmallDivisorRealExponents.mexAux._f S) x"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "SmallDivisorRealExponents.podFormula",
+      "type": "ℝ → ℕ → ℕ",
+      "value": "fun (r : ℝ) (n : ℕ) => if ↑n < 2 ^ r then n % 2 else min (padicValNat 2 n) (SmallDivisorRealExponents.levelLe r 1 n + 1)",
+      "value_typed": "fun (r : ℝ) (n : ℕ) =>\n  if (↑n : ℝ) < 2 ^ r then n % 2 else min (padicValNat 2 n) (SmallDivisorRealExponents.levelLe r 1 n + 1)"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "SmallDivisorRealExponents.inExcSet",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SmallDivisorRealExponents.levelLe",
+      "details": [
+        "Finset.sup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SmallDivisorRealExponents.levelLt",
+      "details": [
+        "Finset.sup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SmallDivisorRealExponents.podFormula",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "SmallDivisorRealExponents.thm_exceptional_set_theta_one",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SmallDivisorRealExponents.thm_pod_formula_n5_n6",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "SmallDivisorRealExponents.thm_closed_form",
+      "statement": "∀ (r θ : ℝ), 1 < r → 1 ≤ θ → 1 < θ ∨ 6 < 3 ^ r → ∀ (n : ℕ), SmallDivisorRealExponents.grundy r θ n = SmallDivisorRealExponents.closedForm r θ n",
+      "statement_sha256": "850b671359bf9fc6260f11438f0df3e1fd2c3696ef99b31e13356f1fea3e4cc6"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SmallDivisorRealExponents.thm_exceptional_set_theta_one",
+      "statement": "∀ (r : ℝ), 1 < r → 3 ^ r ≤ 6 → (∀ (n : ℕ), ¬SmallDivisorRealExponents.inExcSet r n → SmallDivisorRealExponents.grundy r 1 n = SmallDivisorRealExponents.closedForm r 1 n) ∧ ∀ t < ⌊1 / (r - 1)⌋₊, (SmallDivisorRealExponents.grundy r 1 (6 * 2 ^ t) = t + 2 + if ↑(3 * 2 ^ t) ^ r ≤ ↑(6 * 2 ^ t) then 1 else 0) ∧ SmallDivisorRealExponents.grundy r 1 (8 * 2 ^ t) = t + 1 ∧ SmallDivisorRealExponents.grundy r 1 (10 * 2 ^ t) = t + 2 ∧ SmallDivisorRealExponents.grundy r 1 (6 * 2 ^ t) ≠ SmallDivisorRealExponents.closedForm r 1 (6 * 2 ^ t) ∧ SmallDivisorRealExponents.grundy r 1 (8 * 2 ^ t) ≠ SmallDivisorRealExponents.closedForm r 1 (8 * 2 ^ t) ∧ SmallDivisorRealExponents.grundy r 1 (10 * 2 ^ t) ≠ SmallDivisorRealExponents.closedForm r 1 (10 * 2 ^ t)",
+      "statement_sha256": "b82d786c2fc95e564cc2cea221258af933e321108fe57a11c357ba8f9deb1a50",
+      "statement_typed": "∀ (r : ℝ), 1 < r → 3 ^ r ≤ 6 → (∀ (n : ℕ), ¬SmallDivisorRealExponents.inExcSet r n → SmallDivisorRealExponents.grundy r 1 n = SmallDivisorRealExponents.closedForm r 1 n) ∧ ∀ t < ⌊1 / (r - 1)⌋₊, (SmallDivisorRealExponents.grundy r 1 (6 * 2 ^ t) = t + 2 + if (↑(3 * 2 ^ t) : ℝ) ^ r ≤ (↑(6 * 2 ^ t) : ℝ) then 1 else 0) ∧ SmallDivisorRealExponents.grundy r 1 (8 * 2 ^ t) = t + 1 ∧ SmallDivisorRealExponents.grundy r 1 (10 * 2 ^ t) = t + 2 ∧ SmallDivisorRealExponents.grundy r 1 (6 * 2 ^ t) ≠ SmallDivisorRealExponents.closedForm r 1 (6 * 2 ^ t) ∧ SmallDivisorRealExponents.grundy r 1 (8 * 2 ^ t) ≠ SmallDivisorRealExponents.closedForm r 1 (8 * 2 ^ t) ∧ SmallDivisorRealExponents.grundy r 1 (10 * 2 ^ t) ≠ SmallDivisorRealExponents.closedForm r 1 (10 * 2 ^ t)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SmallDivisorRealExponents.thm_losing_positions",
+      "statement": "∀ (r θ : ℝ),\n  1 < r →\n    1 ≤ θ →\n      ∀ (n : ℕ),\n        SmallDivisorRealExponents.grundy r θ n = 0 ↔\n          ↑n < θ ∨\n            Even ⌈θ⌉₊ ∧ Odd n ∨\n              Odd ⌈θ⌉₊ ∧\n                have n2 := 2 * ⌈2 ^ (r - 1) * θ⌉₊;\n                Even n ∧ n < n2 ∨ Odd n ∧ n2 < n",
+      "statement_sha256": "19f9372e04b8960ce12924cf6b1ddf0ac35438d3e1052d9ad003cb05e9650260",
+      "statement_typed": "∀ (r θ : ℝ),\n  1 < r →\n    1 ≤ θ →\n      ∀ (n : ℕ),\n        SmallDivisorRealExponents.grundy r θ n = 0 ↔\n          (↑n : ℝ) < θ ∨\n            Even ⌈θ⌉₊ ∧ Odd n ∨\n              Odd ⌈θ⌉₊ ∧\n                have n2 := 2 * ⌈2 ^ (r - 1) * θ⌉₊;\n                Even n ∧ n < n2 ∨ Odd n ∧ n2 < n"
+    },
+    {
+      "name": "SmallDivisorRealExponents.thm_pod_formula_exact_and_finite",
+      "statement": "∀ (r : ℝ), 1 < r → (∀ (n : ℕ), 1 ≤ n → ¬SmallDivisorRealExponents.inExcSet r n → (SmallDivisorRealExponents.grundy r 1 n ≠ SmallDivisorRealExponents.podFormula r n ↔ 1 ≤ SmallDivisorRealExponents.levelLe r 1 n ∧ SmallDivisorRealExponents.levelLe r 1 n ≤ padicValNat 2 n ∧ Odd (SmallDivisorRealExponents.ceilA r 1 (SmallDivisorRealExponents.levelLe r 1 n)) ∨ padicValNat 2 n < SmallDivisorRealExponents.levelLe r 1 n ∧ Odd (SmallDivisorRealExponents.ceilA r 1 (padicValNat 2 n)) ∧ Odd (SmallDivisorRealExponents.ceilB r 1 (padicValNat 2 n)) ∧ n = 2 ^ padicValNat 2 n * SmallDivisorRealExponents.ceilB r 1 (padicValNat 2 n))) ∧ ({n : ℕ | SmallDivisorRealExponents.grundy r 1 n ≠ SmallDivisorRealExponents.podFormula r n}.Finite ↔ {i : ℕ | Odd (SmallDivisorRealExponents.ceilA r 1 i)}.Finite)",
+      "statement_sha256": "3aeaf10e0aedc2f46365ec2debdb730563be99d26df3c6f6b91be454fac7d090"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SmallDivisorRealExponents.thm_pod_formula_n3_n4",
+      "statement": "∀ (r : ℝ), 1 < r → (∀ (b : ℕ), 1 ≤ b → 2 ^ r = ↑(4 * b) → ∀ (n : ℕ), 1 ≤ n → SmallDivisorRealExponents.grundy r 1 n = SmallDivisorRealExponents.podFormula r n) ∧ ∀ (a : ℕ), 3 ≤ a → Odd a → 2 ^ r = ↑(2 * a) → ∀ (n : ℕ), 1 ≤ n → SmallDivisorRealExponents.grundy r 1 n = if padicValNat 2 n < SmallDivisorRealExponents.levelLe r 1 n then padicValNat 2 n else if padicValNat 2 n = SmallDivisorRealExponents.levelLe r 1 n then SmallDivisorRealExponents.levelLe r 1 n + 1 else SmallDivisorRealExponents.levelLe r 1 n",
+      "statement_sha256": "1b92e4b48cc02eed7b9c011463132f7e27d78fbbe874aac67be8be92c26341d2",
+      "statement_typed": "∀ (r : ℝ), 1 < r → (∀ (b : ℕ), 1 ≤ b → 2 ^ r = (↑(4 * b) : ℝ) → ∀ (n : ℕ), 1 ≤ n → SmallDivisorRealExponents.grundy r 1 n = SmallDivisorRealExponents.podFormula r n) ∧ ∀ (a : ℕ), 3 ≤ a → Odd a → 2 ^ r = (↑(2 * a) : ℝ) → ∀ (n : ℕ), 1 ≤ n → SmallDivisorRealExponents.grundy r 1 n = if padicValNat 2 n < SmallDivisorRealExponents.levelLe r 1 n then padicValNat 2 n else if padicValNat 2 n = SmallDivisorRealExponents.levelLe r 1 n then SmallDivisorRealExponents.levelLe r 1 n + 1 else SmallDivisorRealExponents.levelLe r 1 n"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SmallDivisorRealExponents.thm_pod_formula_n5_n6",
+      "statement": "∀ (x y : ℝ), 1 < x → x < y → (∃ (r : ℝ), x < r ∧ r < y ∧ {n : ℕ | SmallDivisorRealExponents.grundy r 1 n ≠ SmallDivisorRealExponents.podFormula r n}.Infinite) ∧ {n : ℕ | SmallDivisorRealExponents.grundy (3 / 2) 1 n ≠ SmallDivisorRealExponents.podFormula (3 / 2) n}.Infinite ∧ {n : ℕ | 2 ^ (3 / 2) ≤ ↑n ∧ SmallDivisorRealExponents.levelLe (3 / 2) 1 n ≤ padicValNat 2 n ∧ SmallDivisorRealExponents.grundy (3 / 2) 1 n = SmallDivisorRealExponents.podFormula (3 / 2) n}.Infinite",
+      "statement_sha256": "0661f6a7a002e1db89d58bbd501e680a350d67b873d1fb5d41d1389f3b372ad2",
+      "statement_typed": "∀ (x y : ℝ), 1 < x → x < y → (∃ (r : ℝ), x < r ∧ r < y ∧ {n : ℕ | SmallDivisorRealExponents.grundy r 1 n ≠ SmallDivisorRealExponents.podFormula r n}.Infinite) ∧ {n : ℕ | SmallDivisorRealExponents.grundy (3 / 2) 1 n ≠ SmallDivisorRealExponents.podFormula (3 / 2) n}.Infinite ∧ {n : ℕ | 2 ^ (3 / 2) ≤ (↑n : ℝ) ∧ SmallDivisorRealExponents.levelLe (3 / 2) 1 n ≤ padicValNat 2 n ∧ SmallDivisorRealExponents.grundy (3 / 2) 1 n = SmallDivisorRealExponents.podFormula (3 / 2) n}.Infinite"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SmallDivisorRealExponents.thm_saliquot_zone",
+      "statement": "∀ (r θ : ℝ), 1 < r → 0 < θ → θ < 1 → ∀ (n : ℕ), 1 ≤ n → θ * ↑n ^ (r - 1) ≤ 1 → SmallDivisorRealExponents.grundy r θ n = padicValNat 2 n + 1",
+      "statement_sha256": "09c8fbdd8a03fc8355f3029e0de8d2e62367cd0bee05ee19b57cd6cfc1fca1cd",
+      "statement_typed": "∀ (r θ : ℝ), 1 < r → 0 < θ → θ < 1 → ∀ (n : ℕ), 1 ≤ n → θ * (↑n : ℝ) ^ (r - 1) ≤ 1 → SmallDivisorRealExponents.grundy r θ n = padicValNat 2 n + 1"
+    },
+    {
+      "name": "SmallDivisorRealExponents.thm_strict_closed_form",
+      "statement": "∀ (r : ℝ), 1 < r → ∀ (n : ℕ), SmallDivisorRealExponents.grundyStrict r n = SmallDivisorRealExponents.closedFormStrict r n ∧ (SmallDivisorRealExponents.grundyStrict r n = 0 ↔ n = 0 ∨ Odd n)",
+      "statement_sha256": "f94dda6a2af313c236dab7e16de250e9a1970d51018b66bc0cdfa2313a2f0749"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SmallDivisorRealExponents.thm_strict_int_cutoff",
+      "statement": "∀ (r : ℕ),\n  2 ≤ r →\n    ∀ (n : ℕ),\n      2 ≤ n →\n        (have v := padicValNat 2 n;\n          have L := SmallDivisorRealExponents.levelLt (↑r) n;\n          SmallDivisorRealExponents.grundyStrict (↑r) n = if v < L then v + if 1 ≤ v ∧ n = 2 ^ (r * (v + 1)) + 2 ^ v then 1 else 0 else if v = L then L + if 1 ≤ L then 1 else 0 else L + if L = 0 then 1 else 0) ∧\n          ((2 ^ r < n ∧ ¬∃ (k : ℕ), n = (2 ^ r) ^ k) → (SmallDivisorRealExponents.grundyStrict (↑r) n ≠ SmallDivisorRealExponents.grundy (↑r) 1 n ↔ SmallDivisorRealExponents.levelLe (↑r) 1 n ≤ padicValNat 2 n ∨ 1 ≤ padicValNat 2 n ∧ n = 2 ^ (r * (padicValNat 2 n + 1)) + 2 ^ padicValNat 2 n))",
+      "statement_sha256": "4395d45597383637aa6d4ce162331a48884695b625fafd2a468f74fc0e513c56",
+      "statement_typed": "∀ (r : ℕ),\n  2 ≤ r →\n    ∀ (n : ℕ),\n      2 ≤ n →\n        (have v := padicValNat 2 n;\n          have L := SmallDivisorRealExponents.levelLt (↑r : ℝ) n;\n          SmallDivisorRealExponents.grundyStrict (↑r : ℝ) n = if v < L then v + if 1 ≤ v ∧ n = 2 ^ (r * (v + 1)) + 2 ^ v then 1 else 0 else if v = L then L + if 1 ≤ L then 1 else 0 else L + if L = 0 then 1 else 0) ∧\n          ((2 ^ r < n ∧ ¬∃ (k : ℕ), n = (2 ^ r) ^ k) → (SmallDivisorRealExponents.grundyStrict (↑r : ℝ) n ≠ SmallDivisorRealExponents.grundy (↑r : ℝ) 1 n ↔ SmallDivisorRealExponents.levelLe (↑r : ℝ) 1 n ≤ padicValNat 2 n ∨ 1 ≤ padicValNat 2 n ∧ n = 2 ^ (r * (padicValNat 2 n + 1)) + 2 ^ padicValNat 2 n))"
+    }
+  ]
+}

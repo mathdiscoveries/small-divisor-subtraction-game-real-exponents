@@ -1,0 +1,100 @@
+/-
+Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Tyler B. Hughes
+-/
+module
+
+public import SmallDivisorRealExponents
+
+-- Compared theorems (9 of 9 in comparator.json)
+#print axioms SmallDivisorRealExponents.thm_closed_form
+#print axioms SmallDivisorRealExponents.thm_exceptional_set_theta_one
+#print axioms SmallDivisorRealExponents.thm_pod_formula_exact_and_finite
+#print axioms SmallDivisorRealExponents.thm_pod_formula_n3_n4
+#print axioms SmallDivisorRealExponents.thm_pod_formula_n5_n6
+#print axioms SmallDivisorRealExponents.thm_strict_closed_form
+#print axioms SmallDivisorRealExponents.thm_strict_int_cutoff
+#print axioms SmallDivisorRealExponents.thm_losing_positions
+#print axioms SmallDivisorRealExponents.thm_saliquot_zone
+
+-- Mex, Sprague-Grundy, and level/orbit helper declarations
+#print axioms SmallDivisorRealExponents.mexAux_ge
+#print axioms SmallDivisorRealExponents.lt_mexAux_mem
+#print axioms SmallDivisorRealExponents.mexAux_notMem
+#print axioms SmallDivisorRealExponents.mex_notMem
+#print axioms SmallDivisorRealExponents.lt_mex_mem
+#print axioms SmallDivisorRealExponents.mex_eq_iff
+#print axioms SmallDivisorRealExponents.mex_empty
+#print axioms SmallDivisorRealExponents.mex_eq_zero_iff
+#print axioms SmallDivisorRealExponents.mex_pos_iff
+#print axioms SmallDivisorRealExponents.mex_ge_of_forall
+#print axioms SmallDivisorRealExponents.mex_le_of_notMem
+#print axioms SmallDivisorRealExponents.mex_insert_zero_image_succ
+#print axioms SmallDivisorRealExponents.grundyAux_eq_of_ge
+#print axioms SmallDivisorRealExponents.legalDivs_zero
+#print axioms SmallDivisorRealExponents.legalDivs_bounds
+#print axioms SmallDivisorRealExponents.legalDivsStrict_zero
+#print axioms SmallDivisorRealExponents.legalDivsStrict_bounds
+#print axioms SmallDivisorRealExponents.grundy_zero
+#print axioms SmallDivisorRealExponents.grundy_eq_mex
+#print axioms SmallDivisorRealExponents.grundyStrict_zero
+#print axioms SmallDivisorRealExponents.grundyStrict_eq_mex
+#print axioms SmallDivisorRealExponents.mem_legalDivs
+#print axioms SmallDivisorRealExponents.mem_legalDivsStrict
+#print axioms SmallDivisorRealExponents.two_rpow_pos
+#print axioms SmallDivisorRealExponents.nat_lt_two_rpow_mul
+#print axioms SmallDivisorRealExponents.levelLe_le_of_lt
+#print axioms SmallDivisorRealExponents.levelLe_spec
+#print axioms SmallDivisorRealExponents.levelLe_lt_succ
+#print axioms SmallDivisorRealExponents.levelLe_eq_iff
+#print axioms SmallDivisorRealExponents.levelLe_two_mul
+#print axioms SmallDivisorRealExponents.levelLt_spec
+#print axioms SmallDivisorRealExponents.levelLt_eq_iff
+#print axioms SmallDivisorRealExponents.orbit_step
+#print axioms SmallDivisorRealExponents.ceilA_succ
+#print axioms SmallDivisorRealExponents.ceilB_succ
+#print axioms SmallDivisorRealExponents.ceilA_zero
+#print axioms SmallDivisorRealExponents.ceilB_zero
+#print axioms SmallDivisorRealExponents.two_mul_rpow_sub_one
+#print axioms SmallDivisorRealExponents.two_mul_orbit
+#print axioms SmallDivisorRealExponents.theta_prime_gt
+#print axioms SmallDivisorRealExponents.mul_two_rpow
+#print axioms SmallDivisorRealExponents.even_mem_legalDivs_iff
+#print axioms SmallDivisorRealExponents.one_mem_legalDivs
+#print axioms SmallDivisorRealExponents.padicValNat_two_mul
+#print axioms SmallDivisorRealExponents.padicValNat_odd
+#print axioms SmallDivisorRealExponents.rpow_split
+
+-- Halving, stray-pair, strict-cutoff, and dichotomy supporting declarations
+#print axioms SmallDivisorRealExponents.lemma_L1_a
+#print axioms SmallDivisorRealExponents.lemma_L1_b
+#print axioms SmallDivisorRealExponents.lemma_L1_c
+#print axioms SmallDivisorRealExponents.even_move_ge_theta
+#print axioms SmallDivisorRealExponents.lemma_LE
+#print axioms SmallDivisorRealExponents.lemma_LO1
+#print axioms SmallDivisorRealExponents.lemma_LO2_sub_ge
+#print axioms SmallDivisorRealExponents.lemma_LO2_a
+#print axioms SmallDivisorRealExponents.lemma_LO2_b
+#print axioms SmallDivisorRealExponents.strayPair_ineq
+#print axioms SmallDivisorRealExponents.rpow_sub_two_gt
+#print axioms SmallDivisorRealExponents.three_rpow_sub_two_rpow_mono
+#print axioms SmallDivisorRealExponents.three_rpow_seven_fifths_gt
+#print axioms SmallDivisorRealExponents.two_rpow_seven_fifths_lt
+#print axioms SmallDivisorRealExponents.two_rpow_two_fifths_lt
+#print axioms SmallDivisorRealExponents.lemma_LH
+#print axioms SmallDivisorRealExponents.cor_C1
+#print axioms SmallDivisorRealExponents.cor_C2_stray_iff
+#print axioms SmallDivisorRealExponents.closedForm_S1
+#print axioms SmallDivisorRealExponents.closedForm_S2
+#print axioms SmallDivisorRealExponents.closedForm_S3
+#print axioms SmallDivisorRealExponents.thm_closed_form_general
+#print axioms SmallDivisorRealExponents.grundy_eq_closedForm_of_not_inExcSet
+#print axioms SmallDivisorRealExponents.inExcSet_finite
+#print axioms SmallDivisorRealExponents.pod_N1
+#print axioms SmallDivisorRealExponents.exists_multiple_in_level
+#print axioms SmallDivisorRealExponents.floor_two_pow_sqrt_two_even_inf
+#print axioms SmallDivisorRealExponents.strict_losing_iff
+#print axioms SmallDivisorRealExponents.strict_closed_form_eq
+#print axioms SmallDivisorRealExponents.padicValNat_sub_of_lt
+#print axioms SmallDivisorRealExponents.padicValNat_sub_of_eq

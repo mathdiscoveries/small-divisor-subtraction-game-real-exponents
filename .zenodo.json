@@ -1,0 +1,65 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "title": "Capped Divisor Subtraction Games with Real Exponents: Closed Form, Exceptional Set, and Survival Dichotomy",
+  "description": "Lean 4 (v4.35.0) + Mathlib formalization (small-divisor-subtraction-game-real-exponents; 8 of 8 main theorems plus 1 verified saliquot specialization = 9 of 9 compared declarations, 86 explicitly listed theorems and lemmas audited for axioms (9 compared + 77 supporting), zero sorry, zero native_decide, standard axioms only in Solution.lean and the implementation library; Challenge.lean intentionally holds Comparator sorry placeholders). Generated and checked by AI systems; the human maintainer defined the problem scope, operated the automated workflow, and curated the release. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/small-divisor-subtraction-game-real-exponents",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "theorem proving",
+    "combinatorial game theory",
+    "Sprague-Grundy",
+    "divisor subtraction games"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/small-divisor-subtraction-game-real-exponents",
+      "relation": "isSupplementTo",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2101.07608",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://doi.org/10.1515/9783110755411-014",
+      "relation": "references",
+      "resource_type": "publication-section"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2309.01231",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/978-3-031-52969-6_33",
+      "relation": "references",
+      "resource_type": "publication-section"
+    },
+    {
+      "identifier": "https://doi.org/10.47443/dml.2023.154",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/s00182-025-00948-0",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1090/gsm/146",
+      "relation": "references",
+      "resource_type": "publication-book"
+    }
+  ],
+  "notes": "Generated and checked by AI systems; the human maintainer defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs. No human mathematician has yet refereed the proof."
+}
