@@ -37,7 +37,7 @@ All 9 compared declarations in `comparator.json` (8 main theorems C1–C8 plus 1
 - `Solution.lean` — Exports the proved `SmallDivisorRealExponents` library matching `Challenge.lean` via `comparator.json`.
 - `SmallDivisorRealExponents/` — Modular proof library (`Defs.lean`, `MexGrundy.lean`, `Halving.lean`, `Exceptional.lean`, `Dichotomy.lean`, `StrictAndSaliquot.lean`), plus `Sanity.lean` (9 hypothesis-satisfiability witnesses and 32 positive/negative definition tests covering all 16 definitions) and `Verify.lean`.
 - `SmallDivisorRealExponents/Verify.lean` — Audits axioms across all 86 explicitly listed declarations (the 9 compared theorems and 77 supporting public lemmas and theorems). Every audited declaration depends only on standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with zero `sorry` outside `Challenge.lean` and zero `native_decide`.
-- `SmallDivisorRealExponents/{fidelity.json,axioms.out,receipt.json}` — Kernel-bound build receipt, axiom transcript, and automated statement-fidelity assessment artifacts.
+- `SmallDivisorRealExponents/{fidelity.json,axioms.out,receipt.json}` — Kernel-bound build receipt, axiom transcript, and automated statement-fidelity assessment artifacts. (Note: in `fidelity.json`, `is_main: true` flags all 9 comparator-checked declarations—the 8 main theorems C1–C8 plus the compared Iannucci–Larsson saliquot specialization C9—as required comparison targets rather than distinguishing original theorems from Proposition 9.)
 
 To reproduce the build and axiom checks locally:
 
